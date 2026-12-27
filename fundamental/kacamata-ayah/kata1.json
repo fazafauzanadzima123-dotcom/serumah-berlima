@@ -1,0 +1,433 @@
+{
+ "01-bimo": {
+  "panjang": 4.24,
+  "dengar": "Yah, ini surat dari sekolah. Tanda tangan di sini.",
+  "kata": [
+   [
+    "Yah,",
+    0.0,
+    0.6
+   ],
+   [
+    "ini",
+    1.24,
+    1.44
+   ],
+   [
+    "surat",
+    1.44,
+    1.76
+   ],
+   [
+    "dari",
+    1.76,
+    1.98
+   ],
+   [
+    "sekolah.",
+    1.98,
+    3.04
+   ],
+   [
+    "Tanda",
+    3.28,
+    3.4
+   ],
+   [
+    "tangan",
+    3.4,
+    3.68
+   ],
+   [
+    "di",
+    3.68,
+    3.82
+   ],
+   [
+    "sini.",
+    3.82,
+    3.98
+   ]
+  ]
+ },
+ "02-darto": {
+  "panjang": 4.32,
+  "dengar": "Waduh, kacamata ayah ketinggalan. Isinya apa?",
+  "kata": [
+   [
+    "Waduh.",
+    0.0,
+    1.04
+   ],
+   [
+    "Kacamata",
+    1.24,
+    1.72
+   ],
+   [
+    "Ayah",
+    1.72,
+    1.98
+   ],
+   [
+    "ketinggalan.",
+    1.98,
+    3.14
+   ],
+   [
+    "Isinya",
+    3.38,
+    3.74
+   ],
+   [
+    "apa?",
+    3.74,
+    4.04
+   ]
+  ]
+ },
+ "03-bimo": {
+  "panjang": 3.28,
+  "dengar": "Katanya, aku anak baik.",
+  "kata": [
+   [
+    "Katanya...",
+    0.0,
+    1.12
+   ],
+   [
+    "aku",
+    1.82,
+    2.12
+   ],
+   [
+    "anak",
+    2.12,
+    2.5
+   ],
+   [
+    "baik.",
+    2.5,
+    3.08
+   ]
+  ]
+ },
+ "04-darto": {
+  "panjang": 3.44,
+  "dengar": "Alhamdulillah, ayah bangga.",
+  "kata": [
+   [
+    "Alhamdulillah.",
+    0.0,
+    1.62
+   ],
+   [
+    "Ayah",
+    2.12,
+    2.46
+   ],
+   [
+    "bangga.",
+    2.46,
+    3.12
+   ]
+  ]
+ },
+ "05-yati": {
+  "panjang": 2.48,
+  "dengar": "Yah, hajatannya digang mana?",
+  "kata": [
+   [
+    "Yah,",
+    0.0,
+    0.52
+   ],
+   [
+    "hajatannya",
+    0.86,
+    1.56
+   ],
+   [
+    "di",
+    1.56,
+    1.687
+   ],
+   [
+    "gang",
+    1.687,
+    1.94
+   ],
+   [
+    "mana?",
+    1.94,
+    2.24
+   ]
+  ]
+ },
+ "06-darto": {
+  "panjang": 1.6,
+  "dengar": "kacamata ayah",
+  "kata": [
+   [
+    "Kacamata",
+    0.0,
+    0.72
+   ],
+   [
+    "Ayah...",
+    0.72,
+    1.18
+   ]
+  ]
+ },
+ "07-bimo": {
+  "panjang": 1.6,
+  "dengar": "Ketinggalan...",
+  "kata": [
+   [
+    "Ketinggalan.",
+    0.0,
+    1.58
+   ]
+  ]
+ },
+ "08-cici": {
+  "panjang": 1.68,
+  "dengar": "Ketinggalan",
+  "kata": [
+   [
+    "Ketinggalan.",
+    0.0,
+    1.3
+   ]
+  ]
+ },
+ "09-rini": {
+  "panjang": 1.52,
+  "dengar": "Sini ya, aku bacain",
+  "kata": [
+   [
+    "Sini,",
+    0.0,
+    0.32
+   ],
+   [
+    "Yah,",
+    0.32,
+    0.78
+   ],
+   [
+    "aku",
+    0.78,
+    0.86
+   ],
+   [
+    "bacain.",
+    0.86,
+    1.18
+   ]
+  ]
+ },
+ "10-darto": {
+  "panjang": 2.16,
+  "dengar": "Gak usah, ayah hafal.",
+  "kata": [
+   [
+    "Nggak",
+    0.0,
+    0.28
+   ],
+   [
+    "usah.",
+    0.28,
+    1.02
+   ],
+   [
+    "Ayah",
+    1.24,
+    1.46
+   ],
+   [
+    "hafal.",
+    1.46,
+    1.86
+   ]
+  ]
+ },
+ "11-yati": {
+  "panjang": 3.28,
+  "dengar": "Yah, dari tadi nggak ada yang kita kenal",
+  "kata": [
+   [
+    "Yah.",
+    0.0,
+    0.68
+   ],
+   [
+    "Dari",
+    1.14,
+    1.3
+   ],
+   [
+    "tadi",
+    1.3,
+    1.7
+   ],
+   [
+    "nggak",
+    1.7,
+    1.98
+   ],
+   [
+    "ada",
+    1.98,
+    2.26
+   ],
+   [
+    "yang",
+    2.26,
+    2.38
+   ],
+   [
+    "kita",
+    2.38,
+    2.58
+   ],
+   [
+    "kenal.",
+    2.58,
+    3.16
+   ]
+  ]
+ },
+ "12-darto": {
+  "panjang": 1.84,
+  "dengar": "TAMUNYA BLANNYAK!",
+  "kata": [
+   [
+    "Tamunya",
+    0.0,
+    0.7
+   ],
+   [
+    "banyak.",
+    0.7,
+    1.46
+   ]
+  ]
+ },
+ "13-rini": {
+  "panjang": 2.64,
+  "dengar": "Bu, ini hajatan orang lain.",
+  "kata": [
+   [
+    "Bu...",
+    0.0,
+    0.52
+   ],
+   [
+    "ini",
+    1.06,
+    1.2
+   ],
+   [
+    "hajatan",
+    1.2,
+    1.68
+   ],
+   [
+    "orang",
+    1.68,
+    1.92
+   ],
+   [
+    "lain.",
+    1.92,
+    2.28
+   ]
+  ]
+ },
+ "14-cici": {
+  "panjang": 2.0,
+  "dengar": "Yang ini sudah telanjur ya.",
+  "kata": [
+   [
+    "Yang",
+    0.0,
+    0.3
+   ],
+   [
+    "ini",
+    0.3,
+    0.74
+   ],
+   [
+    "sudah",
+    0.74,
+    1.02
+   ],
+   [
+    "telanjur,",
+    1.02,
+    1.64
+   ],
+   [
+    "ya?",
+    1.64,
+    1.84
+   ]
+  ]
+ },
+ "15-bimo": {
+  "panjang": 2.32,
+  "dengar": "Loh, ini kaca biasa.",
+  "kata": [
+   [
+    "Lho.",
+    0.0,
+    1.0
+   ],
+   [
+    "Ini",
+    1.0,
+    1.1
+   ],
+   [
+    "kaca",
+    1.1,
+    1.44
+   ],
+   [
+    "biasa.",
+    1.44,
+    2.0
+   ]
+  ]
+ },
+ "16-darto": {
+  "panjang": 3.68,
+  "dengar": "Aini ibu.",
+  "kata": [
+   [
+    "I...",
+    0.0,
+    0.835
+   ],
+   [
+    "ni...",
+    0.835,
+    1.879
+   ],
+   [
+    "i...",
+    1.879,
+    2.714
+   ],
+   [
+    "bu.",
+    2.714,
+    3.34
+   ]
+  ]
+ }
+}
