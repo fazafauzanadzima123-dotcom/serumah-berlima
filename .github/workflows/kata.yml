@@ -1,0 +1,16 @@
+# Waktu tiap kata dan pemeriksaan ucapan. Hasil: artefak "kata".
+name: kata
+on:
+  workflow_dispatch:
+    inputs:
+      cerita: {default: "kacamata-ayah"}
+      part: {default: "1"}
+jobs:
+  kata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install -q --break-system-packages faster-whisper && python3 fundamental/film/kata.py "fundamental/${{ inputs.cerita }}" "${{ inputs.part }}"
+      - uses: actions/upload-artifact@v4
+        with: {name: kata, path: "fundamental/${{ inputs.cerita }}/kata*.json", retention-days: 5}
