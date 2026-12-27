@@ -1,5 +1,5 @@
 """Foto studio tokoh: blender -b ... -P studio_tokoh.py -- <tokoh> <keluar> <lebar> <tinggi> <sampel> <tampilan,...>
-Tampilan: foto (sudut foto asli), wajah, miring, belakang, jalan, urai (semua bagian bergerak direnggangkan)."""
+Tampilan: foto (sudut foto asli), wajah, miring, belakang, jalan atau jalan<fase radian>, urai (semua bagian bergerak direnggangkan)."""
 import bpy, sys, os, math, time
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import keluarga as G, benda as B
@@ -26,11 +26,11 @@ for i, v in enumerate(W.split(',')):
     if v == 'wajah': kamera((.35, -1, .03), (0, 0, t.Hc + .01), .62)
     if v == 'miring': t.R.rotation_euler.z = math.radians(38); t.gerak('kepala', 4, 0, -14)
     if v == 'belakang': t.R.rotation_euler.z = math.radians(155)
-    if v == 'jalan': t.jalan(1.1); t.R.rotation_euler.z = math.radians(62)
+    if v.startswith('jalan'): t.jalan(float(v[5:] or 1.1)); t.R.rotation_euler.z = math.radians(62)
     if v == 'urai':
         for n, o in t.p.items():
             j = n.split('.')[0]; q = 1 if n.endswith('.L') else -1; g = dict(kepala=(0, 0, .10), lengan=(q * .09, 0, .0), siku=(0, 0, -.06), tangan=(0, 0, -.05), jari=(0, 0, -.035), jempol=(-q * .02, -.03, 0), paha=(q * .05, 0, -.05), lutut=(0, 0, -.05), kaki=(0, 0, -.05), badan=(0, 0, .22), rok=(0, 0, -.12), alis=(0, -.01, .02), mata=(q * .012, -.02, 0)).get(j)
             if g: o.location = o.location + Vector(g)
         kamera((.45, -1, .1), (0, 0, hi * .5 + .16), hi * 1.62)
     t.R.location.z = .20 if v == 'urai' else 0
-    m = time.time(); r.filepath = os.path.join(keluar, f'{id}-{i}-{v}.jpg'); bpy.ops.render.render(write_still=True); print('GAMBAR', id, v, round(time.time() - m, 1), 's')
+    m = time.time(); r.filepath = os.path.join(keluar, f'{id}-{i:02d}-{v}.jpg'); bpy.ops.render.render(write_still=True); print('GAMBAR', id, v, round(time.time() - m, 1), 's')
