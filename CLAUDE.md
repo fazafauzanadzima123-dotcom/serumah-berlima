@@ -41,9 +41,17 @@ Render dan kode dikerjakan di server, bukan di laptop pengguna. Folder `C:\no na
 - Mesin render EEVEE dengan `--gpu-backend vulkan` di prosesor server. Terukur 540x960, 8 sampel: sekitar 13 sampai 21 detik per frame per mesin.
 - Repo publik: mesin standar GitHub Actions tidak dibatasi menitnya. Jangan memakai mesin besar karena berbayar.
 - Uji beberapa gambar diam sebelum render panjang.
+- Gambar uji: `gh workflow run uji.yml -f skrip=studio_tokoh.py -f 'daftar=["bimo"]' -f "argumen=640 960 40 foto,wajah,urai"`. Mesin gambarnya Cycles dengan prosesor.
 
 ## Folder (di repo)
 
+- `fundamental/film/`: model untuk video yang realistis. Pakai ini, bukan model lama di `fundamental/blender/`.
+  - `keluarga.py`: enam tokoh kotak menurut foto asli (`buat(id)`). Mata, alis, lengan, siku, telapak, jari, jempol, paha, lutut, dan kaki terpisah dengan poros sendiri.
+  - `benda.py`: kipas, kompor, gayung, keran, bak mandi, jam, wajan, pintu. Tiap bagian yang bergerak adalah objek sendiri pada poros aslinya.
+  - `foto/`: foto acuan benda dari Wikimedia Commons; lisensi dan pembuatnya di `sumber.json`.
+  - `ambil.py`: mengunduh aset CC0 Poly Haven ke `aset/` (tidak disimpan di repo).
+  - `studio_benda.py`, `studio_tokoh.py`: foto studio untuk dibandingkan dengan foto asli.
+- Model baru: cari foto aslinya dulu, buat sesuai foto, pisahkan semua bagian yang bergerak, lalu bandingkan hasil render dengan fotonya.
 - `fundamental/`: foto acuan dan file kerja. Jangan menaruh dokumen aturan atau rencana di sini.
 - `fundamental/tokoh/`: gambar tiap tokoh gaya balok halus (27 Desember 2026), akan diganti ke gaya kotak Roblox. Desain sendiri: jangan memakai nama, logo, atau aset Roblox.
 - `fundamental/rumah/rumah-3d.glb`: rumah 3D untuk semua adegan rumah.
