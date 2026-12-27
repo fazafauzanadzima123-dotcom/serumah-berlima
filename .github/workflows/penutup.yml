@@ -1,0 +1,38 @@
+# Uji penutup video: gambar keluarga, memudar pelan, lalu ayat. Hasil: artefak "penutup".
+name: penutup
+on:
+  workflow_dispatch:
+    inputs:
+      ayat: {default: "49:6"}
+      sampel: {default: "64"}
+jobs:
+  penutup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {AYAT: "${{ inputs.ayat }}", SAMPEL: "${{ inputs.sampel }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: "~/blender", key: blender-5.3.1}
+      - uses: actions/cache@v4
+        with: {path: fundamental/film/aset, key: "aset-${{ hashFiles('fundamental/film/ambil.py') }}"}
+      - uses: actions/cache@v4
+        with: {path: fundamental/film/keluar, key: "gambar-${{ inputs.sampel }}-${{ hashFiles('fundamental/film/uji_penutup.py', 'fundamental/film/keluarga.py') }}"}
+      - name: Pasang
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 > /dev/null
+          test -x ~/blender/blender || { curl -sfL https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz | tar xJ -C ~; mv ~/blender-* ~/blender; }
+          test -d fundamental/film/aset/bahan || python3 fundamental/film/ambil.py > /dev/null
+      - name: Gambar
+        run: |
+          cd fundamental/film; mkdir -p keluar hasil; set -o pipefail
+          test -f keluar/keluarga.jpg || ~/blender/blender -b --factory-startup --python-exit-code 1 -P uji_penutup.py -- keluar/keluarga.jpg 1080 1920 "$SAMPEL" 2>&1 | tail -20
+      - name: Penutup
+        run: |
+          cd fundamental/film
+          ffmpeg -v error -y -loop 1 -i keluar/keluarga.jpg -vf "scale=2160:3840,zoompan=z='1+.0007*on':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=24" -t 4.5 -pix_fmt yuv420p awal.mp4
+          python3 penutup.py awal.mp4 hasil/uji-penutup.mp4 "$AYAT"
+          for t in 2.5 4 5 7 13; do ffmpeg -v error -y -ss $t -i hasil/uji-penutup.mp4 -frames:v 1 -vf scale=540:-1 hasil/d$t.png; done; cp keluar/keluarga.jpg hasil/
+          ffmpeg -v error -y -i hasil/d2.5.png -i hasil/d4.png -i hasil/d5.png -i hasil/d7.png -i hasil/d13.png -filter_complex hstack=5 hasil/lembar.jpg; ffprobe -v error -show_entries stream=codec_type,width,height,duration -of csv=p=0 hasil/uji-penutup.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: penutup, path: fundamental/film/hasil, retention-days: 5}
