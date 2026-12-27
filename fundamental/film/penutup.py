@@ -1,7 +1,8 @@
 """Penutup semua video: gambar jelas memudar pelan (buram dan agak gelap), musik berhenti, lalu ayat Al-Qur'an muncul: Arab, arti, surah.
 python3 penutup.py masuk.mp4 keluar.mp4 49:6 [detik gambar terakhir yang ikut memudar, bawaan 1.5]
-Ayat diambil dari ayat.json (teks dan terjemahan Kemenag). Jangan mengetik ayat dengan tangan. Butuh ffmpeg dengan libass dan internet untuk huruf."""
+Ayat diambil dari ayat.json (teks dan terjemahan Kemenag). Jangan mengetik ayat dengan tangan. Butuh ffmpeg, internet untuk huruf, dan pip install pillow fonttools (Pillow dengan raqm supaya huruf Arab bersambung)."""
 import json, os, re, subprocess, sys, tempfile, urllib.request
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 SINI = os.path.dirname(os.path.abspath(__file__)); HURUF = os.path.join(SINI, 'aset', 'huruf'); G = 'https://raw.githubusercontent.com/google/fonts/main/ofl/'
 PUDAR = 2.2  # detik dari jelas sampai buram
 
@@ -32,18 +33,25 @@ def lipat(t, n=34):
         L[-1] = (L[-1] + ' ' + k).strip()
     return L
 
-def jam(t): return f'{int(t // 3600)}:{int(t // 60 % 60):02d}:{t % 60:05.2f}'
+def huruf(nama, ukuran, isi):
+    """Huruf dari satu berkas pasti, tanpa huruf pengganti: berhenti bila ada tanda yang tidak dimiliki."""
+    from fontTools.ttLib import TTFont
+    p = os.path.join(HURUF, nama); punya = TTFont(p).getBestCmap(); hilang = {hex(ord(c)) for c in isi if ord(c) not in punya}
+    assert not hilang, f'{nama} tidak punya {hilang}'
+    return ImageFont.truetype(p, ukuran, layout_engine=ImageFont.Layout.RAQM)
 
-def teks(kunci, t0, akhir, berkas):
-    arab, arti, surah = isi(kunci); arti = lipat(arti); ta, tb = 142, 62; tinggi = len(arab) * ta + 70 + len(arti) * tb + 60 + 44; y = 900 - tinggi / 2; out = []
-    def tulis(gaya, s, y, m): out.append(f'Dialogue: 0,{jam(t0 + m)},{jam(akhir)},{gaya},,0,0,0,,{{\\an8\\pos(540,{y:.0f})\\fad(1100,0)}}{s}')
-    for b in arab: tulis('Arab', b, y, PUDAR - .5); y += ta
-    y += 70
-    for b in arti: tulis('Arti', b, y, PUDAR + .7); y += tb
-    tulis('Surah', surah, y + 60, PUDAR + 1.5)
-    g = lambda n, f, s, w: f'Style: {n},{f},{s},{w},{w},&H00101018,&H80000000,0,0,0,0,100,100,0,0,1,1.2,2,8,60,60,0,1\n'
-    open(berkas, 'w', encoding='utf-8').write('[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n'
-        + g('Arab', 'Scheherazade New', 118, '&H00F4FBFF') + g('Arti', 'PT Serif', 50, '&H00F0F6FA') + g('Surah', 'PT Serif', 38, '&H008FD0F0') + '\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n' + '\n'.join(out) + '\n')
+def teks(kunci, K):
+    """Tiga gambar tembus: 0 Arab, 1 arti, 2 surah. Tiap gambar muncul bergantian."""
+    assert features.check('raqm'), 'Pillow tanpa raqm: huruf Arab tidak akan bersambung'
+    arab, arti, surah = isi(kunci); arti = lipat(arti); ta, tb = 172, 70; y = 880 - (len(arab) * ta + 60 + len(arti) * tb + 100) / 2; n = 0
+    A = huruf('ScheherazadeNew-Regular.ttf', 104, ''.join(arab)); I, Q = (huruf('PT_Serif-Web-Regular.ttf', u, ''.join(arti) + surah) for u in (50, 38))
+    for baris, f, tinggi, warna, o in ((arab, A, ta, '#fffaf0', dict(direction='rtl', language='ar')), (arti, I, tb, '#faf6ee', {}), ([surah], Q, 44, '#f2d08a', {})):
+        g = Image.new('RGBA', (1080, 1920)); b = Image.new('RGBA', g.size); d, e = ImageDraw.Draw(g), ImageDraw.Draw(b); y += (0, 60, 56)[n]
+        for t in baris:
+            assert d.textlength(t, font=f, **o) <= 960, 'Baris terlalu lebar: ' + t
+            for q, w in ((e, (0, 0, 0, 200)), (d, warna)): q.text((540, y + tinggi / 2), t, font=f, fill=w, anchor='mm', **o)
+            y += tinggi
+        Image.alpha_composite(b.filter(ImageFilter.GaussianBlur(7)), g).save(os.path.join(K, f'{n}.png')); n += 1
 
 def lama_baca(kunci): return PUDAR + 1.5 + max(6., len(isi(kunci)[1].split()) * .42)
 
@@ -55,15 +63,17 @@ def buat(masuk, keluar, kunci, ikut=1.5):
     q = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,duration:format=duration', '-of', 'json', masuk])); d = float(next(s for s in q['streams'] if s['codec_type'] == 'video').get('duration') or q['format']['duration']); suara = any(s['codec_type'] == 'audio' for s in q['streams'])
     t0 = max(0, d - ikut); akhir = t0 + lama_baca(kunci) + 1.2
     with tempfile.TemporaryDirectory() as K:
-        teks(kunci, t0, akhir, os.path.join(K, 'ayat.ass')); os.symlink(HURUF, os.path.join(K, 'huruf'))
+        teks(kunci, K)
         v = (f"[0:v]scale=1080:1920,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration={akhir - d + 1:.2f},trim=0:{akhir:.2f},split[a][b];"
-             f"[b]trim=start={t0:.2f},scale=540:960,gblur=sigma=13,scale=1080:1920,eq=brightness=-.13:saturation=.8:contrast=.72,format=yuva420p,fade=t=in:st={t0:.2f}:d={PUDAR}:alpha=1[k];"
-             f"[a][k]overlay=eof_action=pass,subtitles=ayat.ass:fontsdir=huruf,fade=t=out:st={akhir - 1.1:.2f}:d=1.1[v];")
+             f"[b]trim=start={t0:.2f},scale=540:960,gblur=sigma=13,scale=1080:1920,eq=brightness=-.24:saturation=.65:contrast=.55,format=yuva420p,fade=t=in:st={t0:.2f}:d={PUDAR}:alpha=1[k];"
+             f"[a][k]overlay=eof_action=pass[u0];"
+             + ''.join(f"[{i + 1}:v]format=rgba,fade=t=in:st={t0 + PUDAR + m:.2f}:d=1.1:alpha=1[t{i}];[u{i}][t{i}]overlay[u{i + 1}];" for i, m in enumerate((-.5, .7, 1.5))) +
+             f"[u3]fade=t=out:st={akhir - 1.1:.2f}:d=1.1[v];")
         # suasana malam yang sangat pelan: angin lembut dan jangkrik jauh
         s = (f"anoisesrc=color=brown:amplitude=.5:sample_rate=44100:duration={akhir:.2f}:seed=5,lowpass=f=420,volume=.05[n];aevalsrc='.006*sin(2*PI*4150*t)*pow(max(0,sin(2*PI*14*t)),2)*gt(sin(2*PI*.62*t),.2)':s=44100:d={akhir:.2f}[j];"
              f"[n][j]amix=2:normalize=0,afade=t=in:st={t0:.2f}:d=2,afade=t=out:st={akhir - 1.4:.2f}:d=1.4,aformat=channel_layouts=stereo[w];")
         s += f"[0:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=out:st={t0:.2f}:d={ikut:.2f},apad,atrim=0:{akhir:.2f}[m];[m][w]amix=2:normalize=0[s]" if suara else '[w]anull[s]'
-        subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', os.path.abspath(masuk), '-filter_complex', v + s, '-map', '[v]', '-map', '[s]', '-t', f'{akhir:.2f}', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', os.path.abspath(keluar)], cwd=K)
+        subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', os.path.abspath(masuk), *[x for i in range(3) for x in ('-loop', '1', '-framerate', '24', '-t', f'{akhir:.2f}', '-i', f'{i}.png')], '-filter_complex', v + s, '-map', '[v]', '-map', '[s]', '-t', f'{akhir:.2f}', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', os.path.abspath(keluar)], cwd=K)
     print('PENUTUP', kunci, 'mulai', round(t0, 2), 'selesai', round(akhir, 2))
 
 if __name__ == '__main__': buat(*sys.argv[1:4], *map(float, sys.argv[4:5]))
