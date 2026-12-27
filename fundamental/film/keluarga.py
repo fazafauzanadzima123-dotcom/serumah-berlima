@@ -246,10 +246,29 @@ class Tokoh(Balok):
         kr = bahan('keriput', '#b9744a', .7); y0 = s.Hc
         for q in (1, -1): s.bagian('keriput', 'kepala', lambda x, y, z: np.minimum(kap(x, y, z, (q * .046, y0 - .040, s.zm), (q * .058, y0 - .066, s.zm), .0013, .0008), kap(x, y, z, (q * .090, y0 + .012, s.zm - .004), (q * .102, y0 + .018, s.zm - .009), .0012, .0008)), (q * .07, y0 - .025, s.zm), (.04, .055, .012), kr, .0012)
     # ---------- gerak ----------
+    def kunci_rok(s):
+        """Kunci bentuk kain bawah: tiap sisi bisa terdorong ke depan atau belakang oleh kaki, terpisah kiri dan kanan. Nilai 1 = 10 cm di tepi bawah."""
+        o = max(s.p['rok'].children, key=lambda o: len(o.data.vertices)); V = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3); x, y, z = V.T
+        o.shape_key_add(name='Basis'); s.kain_rok = o; s.tepi = (-z.min(), -y.min(), y.max()); t = np.clip(z / z.min(), 0, 1) * (z < 0)
+        for S, q in (('L', 1), ('R', -1)):
+            for n, r in (('depan', -1), ('belakang', 1)):
+                W = V.copy(); W[:, 1] += r * .1 * t * ss(-.07, .07, q * x) * ss(-.10, .04, r * y); k = o.shape_key_add(name=f'{n}.{S}'); k.slider_max = 5; k.data.foreach_set('co', W.ravel())
+    def ikut_rok(s):
+        """Kain mengikuti kaki. Panggil setiap kali paha atau lutut tokoh berkain digerakkan."""
+        if 'rok' not in s.p: return
+        if not hasattr(s, 'kain_rok'): s.kunci_rok()
+        H, dp, bl = s.tepi; K = s.kain_rok.data.shape_keys.key_blocks
+        for S in 'LR':
+            a, k = -s.p['paha.' + S].rotation_euler.x, -s.p['lutut.' + S].rotation_euler.x; A = s.pos['paha.' + S][1] - s.pos['lutut.' + S][1]; D = B = 0.
+            for y in (.05, .12, .20):     # titik di betis, tinggi saat berdiri
+                b = s.pos['lutut.' + S][1] - y; z = A * math.sin(a) + b * math.sin(a + k); h = min(1, max(.3, (A * math.cos(a) + b * math.cos(a + k)) / H)); D = max(D, (z + .075) / h - dp); B = max(B, (.075 - z) / h - bl)
+            K['depan.' + S].value = D / .1; K['belakang.' + S].value = B / .1
     def jalan(s, f, besar=1.):
         """Langkah: f fase (radian). Paha, lutut, kaki, dan lengan bergerak sendiri-sendiri."""
+        if 'rok' in s.p: besar *= .62     # langkah pendek: sarung dan gamis menahan kaki
         for S, q in (('L', 0), ('R', math.pi)):
             a = math.sin(f + q); s.gerak('paha.' + S, 26 * a * besar); s.gerak('lutut.' + S, -max(0, math.cos(f + q)) * 42 * besar - 4 * besar); s.gerak('kaki.' + S, (10 * a) * besar); s.ayun(S, -24 * a * besar, 4, 12 * besar)
+        s.ikut_rok()
         s.p['badan'].location.z = s.u['P'] + .012 * abs(math.cos(f)) * besar; s.gerak('badan', 0, 0, 4 * math.sin(f) * besar)
 def _bunga_warna(u, v, dasar):
     c = _bunga(u, v); a, p = lin('#87506f'), lin('#f3dfc0'); m = np.clip(1 - np.linalg.norm(c - a, axis=-1) / np.linalg.norm(p - a), 0, 1)[..., None]; return c * .92 + (lin(dasar) - a * .92) * m

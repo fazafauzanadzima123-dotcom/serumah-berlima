@@ -32,5 +32,6 @@ for i, v in enumerate(W.split(',')):
             j = n.split('.')[0]; q = 1 if n.endswith('.L') else -1; g = dict(kepala=(0, 0, .10), lengan=(q * .09, 0, .0), siku=(0, 0, -.06), tangan=(0, 0, -.05), jari=(0, 0, -.035), jempol=(-q * .02, -.03, 0), paha=(q * .05, 0, -.05), lutut=(0, 0, -.05), kaki=(0, 0, -.05), badan=(0, 0, .22), rok=(0, 0, -.12), alis=(0, -.01, .02), mata=(q * .012, -.02, 0)).get(j)
             if g: o.location = o.location + Vector(g)
         kamera((.45, -1, .1), (0, 0, hi * .5 + .16), hi * 1.62)
+    if v != 'urai': t.ikut_rok()
     t.R.location.z = .20 if v == 'urai' else 0
     m = time.time(); r.filepath = os.path.join(keluar, f'{id}-{i:02d}-{v}.jpg'); bpy.ops.render.render(write_still=True); print('GAMBAR', id, v, round(time.time() - m, 1), 's')
