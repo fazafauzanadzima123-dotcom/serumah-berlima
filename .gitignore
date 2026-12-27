@@ -2,3 +2,6 @@ __pycache__/
 *.blend1
 frames/
 *.mp4
+fundamental/film/aset/
+__pycache__/
+*.blend1
