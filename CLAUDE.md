@@ -27,7 +27,9 @@ Part 1 versi balok halus dinilai jelek dan diganti.
 - Tempat, bahan, dan cahaya realistis seperti film.
 - Tempo santai, bercerita lewat dialog dengan suara di `suara.json`.
 - Satu video utuh 2-3 menit, bukan dipecah menjadi beberapa part.
-- Acuan mesin: `CocajolaOffical/town-story-engine` (MIT) untuk gerak, kamera, dan efek suara; `EL4CTEO/blender-skills` (MIT) untuk bahan, cahaya, dan pemeriksaan. Aset Roblox di dalam `town-story-engine` tidak dipakai.
+- Acuan utama: `artemnovitckii/claude-animation-skills` (MIT), bagian `skills/roblox`: bentuk badan, wajah, pose, dan perlengkapan tokoh. Kodenya Three.js, jadi bentuk dan posenya dipindahkan ke Blender. Tidak berisi aset Roblox.
+- `EL4CTEO/blender-skills` (MIT): bahan, cahaya realistis, dan pemeriksaan render di Blender 5.3.
+- Pelengkap: `CocajolaOffical/town-story-engine` (MIT) untuk cara kamera, gerak jalan, dan efek suara. Aset Roblox di dalamnya tidak dipakai.
 
 ## Server cloud
 
