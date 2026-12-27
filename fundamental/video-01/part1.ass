@@ -49,6 +49,6 @@ Dialogue: 0,0:00:21.64,0:00:22.04,Dialog,,0,0,0,,Ibu dari {\c&H003CC9FF&}subuh{\
 Dialogue: 0,0:00:22.04,0:00:22.20,Dialog,,0,0,0,,Ibu dari subuh {\c&H003CC9FF&}di{\c&H00FFFFFF&}
 Dialogue: 0,0:00:22.20,0:00:22.76,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H003CC9FF&}dapur,{\c&H00FFFFFF&} Le!
 Dialogue: 0,0:00:22.76,0:00:23.70,Dialog,,0,0,0,,dapur, {\c&H003CC9FF&}Le!{\c&H00FFFFFF&}
-Dialogue: 1,0:00:00.00,0:00:02.60,Label,,0,0,0,,{\fad(0,250)}SIAPA DI KAMAR MANDI? \N{\fs72\c&H003CC9FF&}PART 1
+Dialogue: 1,0:00:00.00,0:00:01.70,Label,,0,0,50,,{\fad(0,150)\fs80}SIAPA DI KAMAR MANDI?\N{\fs60\c&H003CC9FF&}PART 1
 Dialogue: 1,0:00:25.30,0:00:26.60,Akhir,,0,0,0,,{\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)}TERUS, YANG DI DALAM\N{\c&H003CC9FF&}SIAPA?!
 Dialogue: 1,0:00:25.75,0:00:26.60,Label,,0,0,1500,,{\an2\pos(540,1560)\fad(150,0)}Lanjut ke Part 2
