@@ -1,0 +1,54 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Dialog,Baloo 2,122,&H00FFFFFF&,&H00FFFFFF&,&H00231610&,&H78000000&,-1,0,0,0,100,100,0,0,1,9,3,2,70,70,450,1
+Style: Label,Baloo 2,88,&H00FFFFFF&,&H00FFFFFF&,&H00231610&,&H78000000&,-1,0,0,0,100,100,0,0,1,9,3,8,70,70,180,1
+Style: Akhir,Baloo 2,104,&H00FFFFFF&,&H00FFFFFF&,&H00231610&,&H78000000&,-1,0,0,0,100,100,0,0,1,9,3,8,70,70,300,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:01.03,0:00:01.43,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H002B8CFF&}Siapa{\c&H00FFFFFF&} di dalam?
+Dialogue: 0,0:00:01.43,0:00:01.55,Dialog,,0,0,0,,Siapa {\c&H002B8CFF&}di{\c&H00FFFFFF&} dalam?
+Dialogue: 0,0:00:01.55,0:00:02.31,Dialog,,0,0,0,,Siapa di {\c&H002B8CFF&}dalam?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.31,0:00:03.11,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H002B8CFF&}Cepetan,{\c&H00FFFFFF&} aku telat!
+Dialogue: 0,0:00:03.11,0:00:03.35,Dialog,,0,0,0,,Cepetan, {\c&H002B8CFF&}aku{\c&H00FFFFFF&} telat!
+Dialogue: 0,0:00:03.35,0:00:04.20,Dialog,,0,0,0,,Cepetan, aku {\c&H002B8CFF&}telat!{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.37,0:00:05.71,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H009BD37F&}Antre,{\c&H00FFFFFF&} Bim.
+Dialogue: 0,0:00:05.71,0:00:06.27,Dialog,,0,0,0,,Antre, {\c&H009BD37F&}Bim.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.27,0:00:06.47,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H009BD37F&}Aku{\c&H00FFFFFF&} duluan.
+Dialogue: 0,0:00:06.47,0:00:07.45,Dialog,,0,0,0,,Aku {\c&H009BD37F&}duluan.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.66,0:00:08.09,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H002B8CFF&}Lho,{\c&H00FFFFFF&} kukira Mbak
+Dialogue: 0,0:00:08.09,0:00:08.65,Dialog,,0,0,0,,Lho, {\c&H002B8CFF&}kukira{\c&H00FFFFFF&} Mbak
+Dialogue: 0,0:00:08.65,0:00:08.97,Dialog,,0,0,0,,Lho, kukira {\c&H002B8CFF&}Mbak{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.97,0:00:09.13,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H002B8CFF&}yang{\c&H00FFFFFF&} di dalam.
+Dialogue: 0,0:00:09.13,0:00:09.25,Dialog,,0,0,0,,yang {\c&H002B8CFF&}di{\c&H00FFFFFF&} dalam.
+Dialogue: 0,0:00:09.25,0:00:10.20,Dialog,,0,0,0,,yang di {\c&H002B8CFF&}dalam.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.33,0:00:10.65,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H009BD37F&}Kalau{\c&H00FFFFFF&} aku di dalam,
+Dialogue: 0,0:00:10.65,0:00:10.89,Dialog,,0,0,0,,Kalau {\c&H009BD37F&}aku{\c&H00FFFFFF&} di dalam,
+Dialogue: 0,0:00:10.89,0:00:11.05,Dialog,,0,0,0,,Kalau aku {\c&H009BD37F&}di{\c&H00FFFFFF&} dalam,
+Dialogue: 0,0:00:11.05,0:00:11.93,Dialog,,0,0,0,,Kalau aku di {\c&H009BD37F&}dalam,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.93,0:00:12.17,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H009BD37F&}ini{\c&H00FFFFFF&} siapa?
+Dialogue: 0,0:00:12.17,0:00:13.05,Dialog,,0,0,0,,ini {\c&H009BD37F&}siapa?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.05,0:00:13.45,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H009BD37F&}Paling{\c&H00FFFFFF&} Ayah.
+Dialogue: 0,0:00:13.45,0:00:14.45,Dialog,,0,0,0,,Paling {\c&H009BD37F&}Ayah.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.83,0:00:15.23,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H00EAF1F4&}Ayah{\c&H00FFFFFF&} di sini.
+Dialogue: 0,0:00:15.23,0:00:15.35,Dialog,,0,0,0,,Ayah {\c&H00EAF1F4&}di{\c&H00FFFFFF&} sini.
+Dialogue: 0,0:00:15.35,0:00:16.27,Dialog,,0,0,0,,Ayah di {\c&H00EAF1F4&}sini.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.27,0:00:16.59,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H00EAF1F4&}Dari{\c&H00FFFFFF&} tadi.
+Dialogue: 0,0:00:16.59,0:00:17.50,Dialog,,0,0,0,,Dari {\c&H00EAF1F4&}tadi.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.91,0:00:19.59,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H009BD37F&}Berarti...{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.59,0:00:20.70,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H009BD37F&}Ibu.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.08,0:00:21.40,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H003CC9FF&}Ibu{\c&H00FFFFFF&} dari subuh di
+Dialogue: 0,0:00:21.40,0:00:21.64,Dialog,,0,0,0,,Ibu {\c&H003CC9FF&}dari{\c&H00FFFFFF&} subuh di
+Dialogue: 0,0:00:21.64,0:00:22.04,Dialog,,0,0,0,,Ibu dari {\c&H003CC9FF&}subuh{\c&H00FFFFFF&} di
+Dialogue: 0,0:00:22.04,0:00:22.20,Dialog,,0,0,0,,Ibu dari subuh {\c&H003CC9FF&}di{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.20,0:00:22.76,Dialog,,0,0,0,,{\fscx92\fscy92\t(0,80,\fscx100\fscy100)}{\c&H003CC9FF&}dapur,{\c&H00FFFFFF&} Le!
+Dialogue: 0,0:00:22.76,0:00:23.70,Dialog,,0,0,0,,dapur, {\c&H003CC9FF&}Le!{\c&H00FFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:02.60,Label,,0,0,0,,{\fad(0,250)}SIAPA DI KAMAR MANDI? \N{\fs72\c&H003CC9FF&}PART 1
+Dialogue: 1,0:00:25.30,0:00:26.60,Akhir,,0,0,0,,{\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)}TERUS, YANG DI DALAM\N{\c&H003CC9FF&}SIAPA?!
+Dialogue: 1,0:00:25.75,0:00:26.60,Label,,0,0,1500,,{\an2\pos(540,1560)\fad(150,0)}Lanjut ke Part 2

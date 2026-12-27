@@ -1,0 +1,62 @@
+{
+ "pak-darto": {
+  "tokoh": "Pak Darto",
+  "sumber": "ElevenLabs",
+  "voice_id": "QblstfKg363M9dHO7soi",
+  "nama_suara": "Garaudi",
+  "logat": "Jawa",
+  "pitch": 1,
+  "tempo": 1,
+  "contoh": "pak-darto.mp3"
+ },
+ "bu-yati": {
+  "tokoh": "Bu Yati",
+  "sumber": "ElevenLabs",
+  "voice_id": "37ZTcFBU288KqDf2Y681",
+  "nama_suara": "Mama Mini - Warm & Authentic Mom Voice",
+  "logat": "suara netral; rasa Jawa lewat pilihan kata",
+  "pitch": 1,
+  "tempo": 1,
+  "contoh": "bu-yati.mp3"
+ },
+ "mbak-rini": {
+  "tokoh": "Mbak Rini",
+  "sumber": "ElevenLabs",
+  "voice_id": "Auje46s0VmMxkOteNHET",
+  "nama_suara": "Muti - Warm, Natural & Conversational",
+  "logat": "netral",
+  "pitch": 1,
+  "tempo": 1,
+  "contoh": "mbak-rini.mp3"
+ },
+ "bimo": {
+  "tokoh": "Bimo",
+  "sumber": "ElevenLabs",
+  "voice_id": "BxH8oMlxtmhtFrSd6Ni9",
+  "nama_suara": "Tom - Casual and Energetic",
+  "logat": "netral",
+  "pitch": 1,
+  "tempo": 1,
+  "contoh": "bimo.mp3"
+ },
+ "cici": {
+  "tokoh": "Cici",
+  "sumber": "ElevenLabs",
+  "voice_id": "oqYhZuLUylaRj6bAUBpK",
+  "nama_suara": "Shamalia - Youth Expressive Indonesian",
+  "logat": "netral",
+  "pitch": 1.22,
+  "tempo": 1.04,
+  "contoh": "cici.mp3"
+ },
+ "nenek-ijah": {
+  "tokoh": "Nenek Ijah",
+  "sumber": "ElevenLabs",
+  "voice_id": "nEu1CRXDjHpQT7G4E6sZ",
+  "nama_suara": "Bunaya Plg",
+  "logat": "netral",
+  "pitch": 1,
+  "tempo": 1,
+  "contoh": "nenek-ijah.mp3"
+ }
+}
