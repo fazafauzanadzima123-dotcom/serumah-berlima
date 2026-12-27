@@ -2,12 +2,13 @@
 
 Kata diambil dari naskah; waktunya dari faster-whisper. "dengar" di hasil = apa yang terdengar, untuk memeriksa ucapan.
 """
-import json, sys, difflib, re
+import json, sys, difflib, re, subprocess, numpy as np
 from faster_whisper import WhisperModel
 D, n = sys.argv[1:]; J = json.load(open(f'{D}/dialog{n}.json', encoding='utf-8')); m = WhisperModel('medium', device='cpu', compute_type='int8'); H = {}
+buka = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
 b = lambda s: re.sub(r'\W', '', s.lower())
 for k, teks in J.items():
-    s, info = m.transcribe(f'{D}/suara/{k}.mp3', language='id', word_timestamps=True, beam_size=5); W = [w for q in s for w in q.words]
+    s, info = m.transcribe(buka(f'{D}/suara/{k}.mp3'), language='id', word_timestamps=True, beam_size=5); W = [w for q in s for w in q.words]
     A, X = teks.split(), [None] * len(teks.split()); a, z = (W[0].start, W[-1].end) if W else (0, info.duration)
     for t, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [b(i) for i in A], [b(w.word) for w in W], False).get_opcodes():
         if t == 'equal':
