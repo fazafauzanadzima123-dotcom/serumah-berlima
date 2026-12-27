@@ -243,7 +243,7 @@ class Bak(Benda):
                 L = n[0] / n[1] / 2 - .0018; m = Vector(p) + Vector(arah) * (n[0] * (i + .5) / n[1]); P = [m + Vector(arah) * e * L + Vector(ke) * (r * math.cos(b) - r + .006) + Vector((0, 0, r * math.sin(b) - r + .005)) for e in (-1, 1) for b in a] + [m + Vector(arah) * e * L + Vector(ke) * -r + Vector((0, 0, -r)) for e in (-1, 1)]
                 k = len(a); s.isi('tepi', 'akar', jaring(P, [(j, j + 1, k + j + 1, k + j) for j in range(k - 1)] + [list(range(k)) + [2 * k], list(range(k, 2 * k)) + [2 * k + 1]], tep))
         tepi((-W, -D, h), (1, 0, 0), (0, -1, 0), (w, 20)); tepi((-W, -D, h), (0, 1, 0), (-1, 0, 0), (d, 19)); tepi((W, -D, h), (0, 1, 0), (1, 0, 0), (d, 19))
-        air = bahan('air bak', '#b9dfe2', .02, tembus=1.); n = air.node_tree.nodes; l = air.node_tree.links; q = n.new('ShaderNodeTexNoise'); q.noise_dimensions = '4D'; q.inputs['Scale'].default_value = 7; b = n.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .12; b.inputs['Distance'].default_value = .02; l.new(q.outputs['Fac'], b.inputs['Height']); l.new(b.outputs['Normal'], n['Principled BSDF'].inputs['Normal']); s.riak = q
+        air = bahan('air bak', '#b9dfe2', .02, tembus=1.); n = air.node_tree.nodes; l = air.node_tree.links; q = n.new('ShaderNodeTexNoise'); q.noise_dimensions = '4D'; q.inputs['Scale'].default_value = 7; b = n.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .45; b.inputs['Distance'].default_value = .03; l.new(q.outputs['Fac'], b.inputs['Height']); l.new(b.outputs['Normal'], n['Principled BSDF'].inputs['Normal']); s.riak = q
         s.poros('air', (0, 0, h - .12), 'akar'); s.isi('air', 'air', jaring([(-iw / 2, -idd / 2, h - .12), (iw / 2, -idd / 2, h - .12), (iw / 2, idd / 2, h - .12), (-iw / 2, idd / 2, h - .12)], [(0, 1, 2, 3)], air))
     def gerakkan(s, t): s.riak.inputs['W'].default_value = t * .6; s.p['air'].location.z = s.pos['air'].z + .01 * math.sin(t * 2)
 
@@ -283,13 +283,14 @@ class Wajan(Benda):
     def aduk(s, t): s.p['sutil'].location = s.pos['sutil'] + Vector((.03 * math.cos(t * 3), .035 * math.sin(t * 3), .004 * math.sin(t * 6))); s.p['sutil'].rotation_euler = (R(-20 + 8 * math.sin(t * 3)), R(48 + 5 * math.cos(t * 3)), 0)
     def gerakkan(s, t): s.aduk(t)
 def tempe(k=1., gosong=False):
-    """Tempe goreng: potongan dengan butir kedelai, sisi lebih cokelat."""
+    """Tempe goreng menurut foto tempe: potongan segitiga, butir kedelai keemasan yang menonjol."""
     m = _b.get(f'tempe{gosong}')
     if not m:
         m = bahan(f'tempe{gosong}', '#b9762c', .5); n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']; c = n.new('ShaderNodeTexCoord'); v = n.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 175; l.new(c.outputs['Object'], v.inputs['Vector']); r = n.new('ShaderNodeValToRGB'); l.new(v.outputs['Distance'], r.inputs[0])
-        a, b = ('#3a2010', '#120a06') if gosong else ('#c98a3a', '#8a4d17'); r.color_ramp.elements[0].color = lin(a); r.color_ramp.elements[1].color = lin(b); r.color_ramp.elements[1].position = .7; l.new(r.outputs[0], p.inputs['Base Color'])
-        u = n.new('ShaderNodeBump'); u.invert = True; u.inputs['Strength'].default_value = .7; u.inputs['Distance'].default_value = .0015; l.new(v.outputs['Distance'], u.inputs['Height']); l.new(u.outputs['Normal'], p.inputs['Normal'])
-    return kotak((0, 0, .005), (.024 * k, .017 * k, .005), m, .0025, 3)
+        a, b = ('#3a2010', '#120a06') if gosong else ('#c08a35', '#7d4c18'); r.color_ramp.elements[0].color = lin(a); r.color_ramp.elements[1].color = lin(b); r.color_ramp.elements[1].position = .7; l.new(r.outputs[0], p.inputs['Base Color'])
+        u = n.new('ShaderNodeBump'); u.invert = True; u.inputs['Strength'].default_value = 1.; u.inputs['Distance'].default_value = .0024; l.new(v.outputs['Distance'], u.inputs['Height']); l.new(u.outputs['Normal'], p.inputs['Normal'])
+    T = [(-.029 * k, -.018 * k), (.029 * k, -.018 * k), (0, .027 * k)]; o = jaring([(x, y, z) for z in (0, .011) for x, y in T], [(2, 1, 0), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)], m)
+    e = o.modifiers.new('tumpul', 'BEVEL'); e.width = .003; e.segments = 3; return o
 
 # ---------- pintu kamar mandi: foto pintu (kusen, ventilasi, papan nama, gagang), pintu-panel (panel) ----------
 class Pintu(Benda):
