@@ -19,21 +19,31 @@ Pendukung yang dipakai bila cocok:
 
 Kalau ada teknologi lain yang lebih baik untuk suatu tahap, uji dulu di server, lalu usulkan ke pengguna. Kalau alat yang dipakai berbeda dari rencana, beri tahu pengguna sebelum mengerjakan.
 
+## Gaya video (keputusan pengguna, 28 Desember 2026)
+
+Part 1 versi balok halus dinilai jelek dan diganti.
+
+- Tokoh berbadan kotak khas Roblox, tetapi baju, rambut, hijab, dan wajah desain sendiri. Jangan memakai aset, nama, atau logo Roblox.
+- Tempat, bahan, dan cahaya realistis seperti film.
+- Tempo santai, bercerita lewat dialog dengan suara di `suara.json`.
+- Satu video utuh 2-3 menit, bukan dipecah menjadi beberapa part.
+- Acuan mesin: `CocajolaOffical/town-story-engine` (MIT) untuk gerak, kamera, dan efek suara; `EL4CTEO/blender-skills` (MIT) untuk bahan, cahaya, dan pemeriksaan. Aset Roblox di dalam `town-story-engine` tidak dipakai.
+
 ## Server cloud
 
 Render dan kode dikerjakan di server, bukan di laptop pengguna. Folder `C:\no name` di laptop berisi video jadi (`video/`), file ini, dan salinan `fundamental/` yang ingin disimpan pengguna: jangan dihapus. Versi utama tetap yang di repo.
 
-- Repo privat GitHub `serumah-berlima` menyimpan semua kode, tokoh, rumah, dan suara. Ubah kode di klon sementara, lalu push.
+- Repo publik GitHub `serumah-berlima` (dibuka atas keputusan pengguna; jangan menaruh rahasia atau data pribadi) menyimpan semua kode, tokoh, rumah, dan suara. Ubah kode di klon sementara, lalu push.
 - Render: `gh workflow run render.yml -f part=1`. Pilihan: `sampel`, `lebar`, `tinggi`, `pembagian` (daftar mesin paralel), `cadangan` (tag rilis berisi `frame.tar` dengan frame yang sudah jadi).
 - Ambil hasil: `gh run download <id> -n video`. Periksa videonya, lalu salin ke `C:\no name\video`.
 - Mesin render EEVEE dengan `--gpu-backend vulkan` di prosesor server. Terukur 540x960, 8 sampel: sekitar 13 sampai 21 detik per frame per mesin.
-- Batas gratis repo privat sekitar 2.000 menit server per bulan, dihitung dari semua mesin. Satu part versi kasar sekitar 200 menit. Hitung dulu sebelum render versi akhir, dan jangan sampai berbayar.
+- Repo publik: mesin standar GitHub Actions tidak dibatasi menitnya. Jangan memakai mesin besar karena berbayar.
 - Uji beberapa gambar diam sebelum render panjang.
 
 ## Folder (di repo)
 
 - `fundamental/`: foto acuan dan file kerja. Jangan menaruh dokumen aturan atau rencana di sini.
-- `fundamental/tokoh/`: gambar tiap tokoh gaya **balok halus**, tampilan tetap kanal sejak 27 Desember 2026. Desain sendiri: jangan memakai nama, logo, atau aset Roblox.
+- `fundamental/tokoh/`: gambar tiap tokoh gaya balok halus (27 Desember 2026), akan diganti ke gaya kotak Roblox. Desain sendiri: jangan memakai nama, logo, atau aset Roblox.
 - `fundamental/rumah/rumah-3d.glb`: rumah 3D untuk semua adegan rumah.
 - `fundamental/video-01/naskah.md`: naskah video pertama, sudah disetujui.
 - `fundamental/blender/balok.py`: pembuat lima anggota keluarga gaya balok (badan, rambut, ekspresi, bentuk mulut, poros gerak). Ubah tokoh di sini, bukan di file `.blend`.
