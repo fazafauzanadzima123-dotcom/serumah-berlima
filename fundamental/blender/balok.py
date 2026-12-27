@@ -41,7 +41,7 @@ class Balok:
     kulit, warna_rambut, warna_alis = KULIT, '#231a17', '#231a17'
     def __init__(s, id):
         s.id = id; s.kumisan = getattr(s, 'kumisan', id == 'darto'); s.telinga = getattr(s, 'telinga', id in ('darto', 'bimo')); s.u = UKURAN[id]; s.p = {}; s.pos = {}; u = s.u
-        s.Hc = u['B'] + u['K'][1] - .004; s.zm = u['K'][2]
+        s.Hc = u['B'] + u['K'][1] - .004 + u.get('leher', 0); s.zm = u['K'][2]
         s.R = s.poros('akar', (0, 0, 0)); s.poros('badan', (0, u['P'], 0), 'akar'); s.poros('kepala', (0, u['B'], 0), 'badan')
         for S, q in (('L', 1), ('R', -1)):
             x = q * (u['w'] + u['a'] + .004); s.poros('lengan.' + S, (x, u['B'] - .06, 0), 'badan'); s.poros('siku.' + S, (x, u['B'] - u['L'] * .47, 0), 'lengan.' + S)
@@ -87,13 +87,13 @@ class Balok:
         B = dict(Basis=(.040, .012, 0), A=(.040, .008, .050), E=(.046, .010, .026), O=(.022, .000, .042), datar=(.034, 0, 0), sedih=(.036, -.013, 0), senyum=(.050, .020, 0), teriak=(.054, .014, .074))
         t = np.linspace(-1, 1, 33); n = 9; e = np.linspace(0, 1, n)[:, None]; F = [[j * 33 + i, (j + 1) * 33 + i, (j + 1) * 33 + i + 1, j * 33 + i + 1] for j in range(n - 1) for i in range(32)]
         def bentuk(jenis, w, c, b):
-            tp = np.sqrt(np.maximum(1 - t**2, 0)); atas = c * (t**2 - .5); X = w * t
+            tp = np.sqrt(np.maximum(1 - t**2, 0)); atas = c * (t**2 - .5); X = w * t * getattr(s, 'lebar_mulut', 1)
             if jenis == 'luar': a, d = atas + .0022 * (.35 + tp), atas - b * tp**.8 - .0022 * (.35 + tp); z = .0010
             elif jenis == 'gigi': a = atas; d = atas - np.minimum(.30 * b, b * tp**.8); X = X * .93; z = .0024 if b else -.004
             else: X = X * .62; d = atas * .4 - b * tp**.5 * .93 - (c * .1); a = d + b * .36 * tp; z = .0018 if b else -.004
             return np.stack([np.tile(X, (n, 1)), y0 + a + (d - a) * e, np.full((n, 33), s.zm + z)], -1).reshape(-1, 3) - s.pos['kepala']
         s.bibir = []
-        for jenis, b in (('luar', bahan('mulut', '#6a1f1c', .7, spek=.1)), ('gigi', bahan('gigi', '#fffaf0', .4)), ('lidah', bahan('lidah', '#e0705f', .6))):
+        for jenis, b in (('luar', bahan('mulut', getattr(s, 'warna_mulut', '#6a1f1c'), .7, spek=.1)), ('gigi', bahan('gigi', '#fffaf0', .4)), ('lidah', bahan('lidah', '#e0705f', .6))):
             o = s.tempel(jaring(f'{s.id}.mulut {jenis}', bentuk(jenis, *B['Basis']), F, b), 'kepala')
             for nm, v in B.items():
                 k = o.shape_key_add(name=nm)

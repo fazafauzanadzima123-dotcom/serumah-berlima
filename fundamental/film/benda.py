@@ -163,7 +163,7 @@ class Kompor(Benda):
         l.new(rm.outputs[0], e.inputs['Color']); lw.inputs[0].default_value = .35; mt = n.new('ShaderNodeMapRange'); mt.inputs['To Min'].default_value = .55; mt.inputs['To Max'].default_value = .05; l.new(lw.outputs['Facing'], mt.inputs[0]); l.new(mt.outputs[0], mx.inputs[0]); l.new(tr.outputs[0], mx.inputs[1]); l.new(e.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], out.inputs[0])
         for i, (x, y) in enumerate(s.TUNGKU, 1):
             k = 1 if i != 2 else .86; g = (x, y, t)
-            s.isi('piring baja', 'akar', bubut([(.112 * k, .0002), (.110 * k, .003), (.100 * k, .003), (.096 * k, -.006)], baja, 72), g); s.isi('mangkuk', 'akar', bubut([(.101 * k, .002), (.080 * k, -.010), (.045, -.016), (0, -.016)], hit, 72), g)
+            s.isi('piring baja', 'akar', bubut([(.112 * k, .0002), (.110 * k, .003), (.100 * k, .003), (.096 * k, -.006)], baja, 72), g); s.isi('mangkuk', 'akar', bubut([(.103 * k, .0034), (.098 * k, .0012), (.045, .0008), (0, .0008)], hit, 72), g)
             s.isi('kepala tungku', 'akar', bubut([(0, -.016), (.030 * k, -.016), (.030 * k, .004), (.040 * k, .008), (.041 * k, .017), (.036 * k, .021), (.022 * k, .0225), (.016 * k, .021), (.013 * k, .006), (0, .006)], tung, 48), g)
             lub = [[(math.cos(a) * r * k, math.sin(a) * r * k, z) for r, z in ((.0385, .0128), (.0418, .0128))] for a in np.linspace(0, 2 * np.pi, 36, endpoint=False)]; s.isi('lubang gas', 'akar', kawat(lub, .0012, hit, res=1), g)
             nm = f'tatakan {i}'; s.poros(nm, g, 'akar'); s.isi(nm, nm, bubut([(.099 * k, .002), (.101 * k, .008), (.097 * k, .012), (.082 * k, .010), (.080 * k, .004), (.099 * k, .002)], bak, 72), g)
@@ -189,12 +189,12 @@ class Kompor(Benda):
 class Gayung(Benda):
     nama = 'gayung'; bergerak = ('air (permukaan)',)
     def buat(s):
-        h = bahan('plastik gayung', '#0f9d2b', .3, bintik=.08, lapis=.25); t, r0, r1 = .098, .064, .083
+        h = bahan('plastik gayung', '#07861c', .3, bintik=.08, lapis=.25); t, r0, r1 = .098, .0715, .0825
         s.isi('mangkuk', 'akar', bubut([(0, .0), (r0 - .008, 0), (r0 - .002, .002), (r0, .008), (r1, t - .004), (r1 + .004, t - .003), (r1 + .0045, t), (r1, t + .0015), (r1 - .003, t - .001), (r0 - .0025, .010), (r0 - .010, .004), (0, .004)], h, 96, sudut=50))
         # gagang melengkung, menyempit di tengah, ujung bertakik dan berlubang gantungan
         n, m = 34, 9; P, F = [], []
         for i in range(n):
-            u = i / (n - 1); x = r1 - .002 + u * .150; w = .0285 * (1 - u) ** 5 + .0135 + .0035 * u**2; z = t - .004 + .012 * math.sin(u * math.pi * .9) - .012 * u * u; dp = .034 * (1 - u) ** 4 + .009 + .007 * u**6
+            u = i / (n - 1); x = r1 - .002 + u * .150; w = .012 * (1 - u) ** 5 + .0135 + .0035 * u**2; z = t - .004 + .012 * math.sin(u * math.pi * .9) - .012 * u * u; dp = .020 * (1 - u) ** 4 + .009 + .007 * u**6
             for j in range(m): v = 2 * j / (m - 1) - 1; P.append((x + .006 * (1 - v * v) * (u > .97), w * v, z - dp * abs(v) ** 6))
         F = [(i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1) for i in range(n - 1) for j in range(m - 1)]
         F = [f for f in F if not (.186 < np.mean([P[q][0] for q in f]) < .206 and abs(np.mean([P[q][1] for q in f])) < .005)]
@@ -219,8 +219,8 @@ class Keran(Benda):
 class Bak(Benda):
     nama = 'bak'; bergerak = ('air (naik turun)',)
     def buat(s, w=.90, d=.85, h=.72, tb=.13):
-        ub, tep, nat = bahan('ubin putih', '#e9e6de', .16, lapis=.5), bahan('ubin tepi', '#dcbfae', .2, lapis=.4), bahan('nat', '#a08d7c', .9); W, D = w / 2, d / 2; g = .0016
-        for c, k in (((-W + tb / 2, 0, h / 2), (tb / 2, D, h / 2)), ((W - tb / 2, 0, h / 2), (tb / 2, D, h / 2)), ((0, -D + tb / 2, h / 2), (W, tb / 2, h / 2)), ((0, D - tb / 2, h / 2), (W, tb / 2, h / 2)), ((0, 0, .10), (W, D, .10))): s.isi('beton', 'akar', kotak(c, [i - .004 for i in k], nat, 0))
+        ub, tep, nat = bahan('ubin putih', '#ddd8cd', .16, lapis=.5), bahan('ubin tepi', '#cda792', .2, lapis=.4), bahan('nat', '#8d7764', .9); W, D = w / 2, d / 2; g = .0024
+        for c, k in (((-W + tb / 2, 0, h / 2), (tb / 2, D - tb, h / 2)), ((W - tb / 2, 0, h / 2), (tb / 2, D - tb, h / 2)), ((0, -D + tb / 2, h / 2), (W, tb / 2, h / 2)), ((0, D - tb / 2, h / 2), (W, tb / 2, h / 2)), ((0, 0, .10), (W - tb, D - tb, .10))): s.isi('beton', 'akar', kotak(c, [k[0] - .003 * (k[0] > .3), k[1] - .003 * (k[1] == tb / 2), k[2] - .003], nat, 0))
         def ubin(c, k): s.isi('ubin', 'akar', kotak(c, [max(i - g, .003) for i in k], ub, .0012, 2))
         nx, nz, ny = 5, 3, 4; zt = h - .035
         for j in range(nz):
@@ -233,9 +233,9 @@ class Bak(Benda):
             for j in range(3):
                 z = .2 + (h - .2) * (j + .5) / 3
                 for q in (-1, 1): ubin((q * iw / 2, -idd / 2 + idd * (i + .5) / 4, z), (.004, idd / 8, (h - .2) / 6)); ubin((-iw / 2 + iw * (i + .5) / 4, q * idd / 2, z), (iw / 8, .004, (h - .2) / 6))
-        for i in range(nx): x = -W + tb * .5 + (w - tb) * (i + .5) / nx; [ubin((x, q * (D - tb / 2 - .008), h), ((w - tb) / nx / 2, tb / 2 - .012, .004)) for q in (-1, 1)]
+        for i in range(nx): x = -W + .018 + (w - .036) * (i + .5) / nx; [ubin((x, q * (D - tb / 2 - .009), h - .001), ((w - .036) / nx / 2, tb / 2 - .009, .004)) for q in (-1, 1)]
         for i in range(ny - 1):
-            for q in (-1, 1): ubin((q * (W - tb / 2 - .008), -D + tb + idd * (i + .5) / (ny - 1), h), (tb / 2 - .012, idd / (ny - 1) / 2, .004))
+            for q in (-1, 1): ubin((q * (W - tb / 2 - .009), -D + tb + idd * (i + .5) / (ny - 1), h - .001), (tb / 2 - .009, idd / (ny - 1) / 2, .004))
         # tepi luar: potongan ubin seperempat lingkaran sepanjang 4,5 cm
         r = .030; a = np.linspace(0, math.pi / 2, 7)
         def tepi(p, arah, ke, n):
@@ -251,7 +251,7 @@ class Bak(Benda):
 class Jam(Benda):
     nama = 'jam'; bergerak = ('jarum jam', 'jarum menit')
     def buat(s):
-        mer, put, hit, krom = bahan('cat merah jam', '#7a1018', .18, lapis=.8), bahan('muka jam', '#f0ede4', .6), bahan('tinta', '#171515', .6), bahan('krom', '#d6d7d8', .12, 1.); jm = bahan('jarum merah', '#a3141c', .35)
+        mer, put, hit, krom = bahan('cat merah jam', '#5c0a10', .3, lapis=.25), bahan('muka jam', '#f0ede4', .6), bahan('tinta', '#171515', .6), bahan('krom', '#d6d7d8', .12, 1.); jm = bahan('jarum merah', '#7a0a10', .45)
         s.isi('bingkai', 'akar', bubut([(0, 0), (.150, 0), (.160, .006), (.163, .020), (.160, .036), (.152, .044), (.146, .042), (.144, .036)], mer, 128, 'y')); s.isi('ring krom', 'akar', bubut([(.144, .036), (.1435, .040), (.139, .038), (.137, .022)], krom, 128, 'y')); s.isi('muka', 'akar', bubut([(0, .020), (.138, .020)], put, 96, 'y'))
         for i in range(1, 13): a = R(90 - 30 * i); s.isi('angka', 'akar', tulisan(str(i), .034, hit), (.112 * math.cos(a), -.0205, .112 * math.sin(a)))
         for i in range(60): a = R(6 * i); r = .0018 if i % 5 == 0 else .0009; s.isi('titik', 'akar', bubut([(0, .0207), (r, .0206)], hit, 12, 'y'), (.090 * math.cos(a), 0, .090 * math.sin(a)))
@@ -268,7 +268,7 @@ class Wajan(Benda):
     def buat(s):
         b = bahan('besi wajan', '#1d1b1a', .34, .75, bintik=.25); ky = kayu('kayu sutil', 'kitchen_wood', '#ffe2ad', 2.2, .6); u = np.linspace(0, 1, 18); luar = [(.02 + .145 * x, .075 * x**1.9) for x in u]; dalam = [(r - .0025, z + .0025) for r, z in luar[::-1]]
         s.isi('badan', 'akar', bubut([(0, 0)] + luar + [(.1665, .0765)] + dalam + [(0, .0025)], b, 96, sudut=60)); s.isi('gagang', 'akar', kawat([lengkung([(-.155, 0, .068), (-.20, 0, .082), (-.26, 0, .092), (-.36, 0, .100)])], .0095, b, res=6))
-        s.isi('kuping', 'akar', kawat([lengkung([(.158, -.032, .071), (.185, -.034, .080), (.205, -.018, .084), (.208, 0, .085), (.205, .018, .084), (.185, .034, .080), (.158, .032, .071)])], .0058, b, res=5))
+        s.isi('kuping', 'akar', kawat([[(.158 + .048 * math.sin(a), -.033 * math.cos(a), .071 + .014 * math.sin(a)) for a in np.linspace(0, math.pi, 28)]], .0058, b, res=5))
         for x, y in ((-.152, .012), (-.152, -.012), (.150, .034), (.150, -.034)): s.isi('paku', 'akar', bubut([(0, .005), (.004, .004), (.006, 0)], bahan('krom kusam', '#aeb0b1', .22, 1., bintik=.05), 16), (x, y, .066))
         my = bahan('minyak', '#c98a1e', .04, tembus=.9); s.isi('minyak', 'akar', bubut([(0, .013), (.081, .013)], my, 64)); rng = np.random.default_rng(3)
         for i in range(7):
@@ -286,8 +286,8 @@ def tempe(k=1., gosong=False):
     """Tempe goreng: potongan dengan butir kedelai, sisi lebih cokelat."""
     m = _b.get(f'tempe{gosong}')
     if not m:
-        m = bahan(f'tempe{gosong}', '#b9762c', .5); n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']; c = n.new('ShaderNodeTexCoord'); v = n.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 130; l.new(c.outputs['Object'], v.inputs['Vector']); r = n.new('ShaderNodeValToRGB'); l.new(v.outputs['Distance'], r.inputs[0])
-        a, b = ('#4a2a12', '#120a06') if gosong else ('#dca24c', '#7c4313'); r.color_ramp.elements[0].color = lin(a); r.color_ramp.elements[1].color = lin(b); r.color_ramp.elements[1].position = .7; l.new(r.outputs[0], p.inputs['Base Color'])
+        m = bahan(f'tempe{gosong}', '#b9762c', .5); n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']; c = n.new('ShaderNodeTexCoord'); v = n.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 175; l.new(c.outputs['Object'], v.inputs['Vector']); r = n.new('ShaderNodeValToRGB'); l.new(v.outputs['Distance'], r.inputs[0])
+        a, b = ('#3a2010', '#120a06') if gosong else ('#c98a3a', '#8a4d17'); r.color_ramp.elements[0].color = lin(a); r.color_ramp.elements[1].color = lin(b); r.color_ramp.elements[1].position = .7; l.new(r.outputs[0], p.inputs['Base Color'])
         u = n.new('ShaderNodeBump'); u.invert = True; u.inputs['Strength'].default_value = .7; u.inputs['Distance'].default_value = .0015; l.new(v.outputs['Distance'], u.inputs['Height']); l.new(u.outputs['Normal'], p.inputs['Normal'])
     return kotak((0, 0, .005), (.024 * k, .017 * k, .005), m, .0025, 3)
 
@@ -295,7 +295,7 @@ def tempe(k=1., gosong=False):
 class Pintu(Benda):
     nama = 'pintu'; bergerak = ('daun', 'gagang', 'lidah kunci')
     def buat(s, w=.74, h=2.0, atas=.42, papan='KAMAR MANDI'):
-        kus = kayu('kayu kusen', 'wood_table_001', '#b06a48', .9, .35, (0, 90, 0), .75); dn = kayu('kayu daun', 'dark_wood', '#c08a68', .8, .4, (0, 90, 0), .9); kun = bahan('kuningan', '#c9a14e', .2, 1., bintik=.05); W = w / 2; k = .055; T = h + atas
+        kus = kayu('kayu kusen', 'kitchen_wood', '#a4532f', .9, .4, (0, 90, 0), .55); dn = kayu('kayu daun', 'dark_wood', '#8f8a80', .8, .45, (0, 90, 0), .62); kun = bahan('kuningan', '#c9a14e', .2, 1., bintik=.05); W = w / 2; k = .055; T = h + atas
         for q in (-1, 1): s.isi('kusen', 'akar', kotak((q * (W + k / 2), 0, (T + k * 2) / 2), (k / 2, .065, (T + k * 2) / 2), kus, .005))
         for z in (h + k / 2, T + k * 1.5): s.isi('kusen', 'akar', kotak((0, 0, z), (W, .060, k / 2), kus, .005))
         for i in range(7): s.isi('jeruji', 'akar', kotak((-W + w * (i + 1) / 8, 0, h + k + atas / 2), (.008, .011, atas / 2), kus, .003))

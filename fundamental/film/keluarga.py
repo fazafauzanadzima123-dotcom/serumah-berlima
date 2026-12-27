@@ -9,13 +9,13 @@ import balok
 from balok import Balok, kotak, kotak2, elips
 from tokoh import isi, jaring, ke_bl, bahan, gambar, smin, smax, ss, ell, kap, lin, _bunga, _sarung, _garis, _denim
 BAHAN = os.path.join(SINI, 'aset', 'bahan')
-KULIT = '#e9a06c'
+KULIT = '#d4854a'
 # P pinggul/pinggang, B bahu, w/d setengah lebar/tebal badan, K setengah ukuran kepala, a setengah lebar lengan, L panjang lengan
 UKURAN = {
- 'darto': dict(P=.70, B=1.18, w=.225, d=.165, K=(.172, .180, .160), a=.070, L=.60, mata=.064, alis=.0140, kaki=.215),
- 'yati': dict(P=.62, B=1.10, w=.180, d=.135, K=(.158, .163, .146), a=.062, L=.54, mata=.059, alis=.0092, kaki=.17),
- 'rini': dict(P=.66, B=1.17, w=.158, d=.115, K=(.146, .152, .136), a=.052, L=.55, mata=.055, alis=.0082, kaki=.158),
- 'bimo': dict(P=.55, B=1.00, w=.176, d=.125, K=(.158, .156, .144), a=.060, L=.49, mata=.061, alis=.0108, kaki=.172),
+ 'darto': dict(P=.70, B=1.18, w=.225, d=.165, K=(.172, .180, .160), a=.070, L=.60, leher=.012, mata=.064, alis=.0140, kaki=.215),
+ 'yati': dict(P=.62, B=1.10, w=.180, d=.135, K=(.158, .163, .146), a=.062, L=.54, leher=.008, mata=.059, alis=.0092, kaki=.17),
+ 'rini': dict(P=.66, B=1.17, w=.158, d=.115, K=(.146, .152, .136), a=.052, L=.55, leher=.008, mata=.055, alis=.0082, kaki=.158),
+ 'bimo': dict(P=.55, B=1.00, w=.176, d=.125, K=(.158, .156, .144), a=.060, L=.49, leher=.036, mata=.061, alis=.0108, kaki=.172),
  'cici': dict(P=.40, B=.72, w=.132, d=.105, K=(.148, .148, .134), a=.046, L=.35, mata=.057, alis=.0084, kaki=.135),
  'ijah': dict(P=.58, B=1.02, w=.172, d=.135, K=(.152, .155, .140), a=.056, L=.51, mata=.057, alis=.0072, kaki=.165)}
 
@@ -43,10 +43,10 @@ def kain(nama, warna=None, tekstur='cotton_jersey', skala=5., kuat=.5, motif=Non
 def kulit_kerut(nama, warna, kasar=.55): return bahan(nama, warna, kasar, spek=.35)
 
 class Tokoh(Balok):
-    kulit, warna_rambut, warna_alis = KULIT, '#17110f', '#1c1411'
+    kulit, warna_rambut, warna_alis, lebar_mulut, warna_mulut = KULIT, '#17110f', '#1c1411', .80, '#40110c'
     def __init__(s, id):
         s.kumisan, s.telinga = id == 'darto', id in ('darto', 'bimo', 'ijah')
-        if id == 'ijah': s.kulit, s.warna_rambut, s.warna_alis = '#dc9a69', '#d9d5cf', '#b9b2aa'
+        if id == 'ijah': s.kulit, s.warna_rambut, s.warna_alis = '#c67d49', '#d9d5cf', '#b9b2aa'
         balok.UKURAN[id] = UKURAN[id]; super().__init__(id)
     def susun(s):
         u = s.u
@@ -73,8 +73,8 @@ class Tokoh(Balok):
             t = s.poros('pejam.' + S, (x, y - .006, z), 'kepala'); s.bagian('pejam', 'pejam.' + S, lambda a, b, c: smin(kap(a, b, c, (x - .022 * k, y, z), (x, y - .011, z), .0036), kap(a, b, c, (x, y - .011, z), (x + .022 * k, y, z), .0036), .012), (x, y - .006, z), (.034, .02, .008), bahan('bulu mata', '#1a120f', .9, spek=.0), .0022); t.scale = (0, 0, 0)
             r, ya = s.u['alis'], y0 + .060 * k; s.poros('alis.' + S, (x, ya, z), 'kepala')
             T = [(x + q * (.004 + .031 * k * i), ya + .007 - .012 * (i + .15) ** 2, z + .001 - .006 * (i > .6)) for i in np.linspace(-1, 1, 7)]; tb = [r * (.62 + .38 * math.sin(math.pi * (.12 + .80 * (1 - (i + 1) / 2)))) for i in np.linspace(-1, 1, 7)]
-            s.bagian('alis', 'alis.' + S, lambda a, b, c: np.minimum.reduce([kap(a, b, c, T[i], T[i + 1], tb[i], tb[i + 1]) for i in range(6)]) + .0006 * np.sin(a * 900 + b * 500), (x, ya, z), (.055, .035, .02), ram, .0028)
-        hr = np.array((.026, .021, .024) if s.kumisan else (.0165, .0140, .0165)) * k; s.bola('hidung', 'kepala', (0, y0 - .031 * k, z + .004), hr, bahan('hidung ' + s.kulit, '#e08f60' if s.id != 'ijah' else '#d28a5c', .5, sss=.18, spek=.3), 32, 20)
+            s.bagian('alis', 'alis.' + S, lambda a, b, c: np.minimum.reduce([kap(a, b, c, T[i], T[i + 1], tb[i], tb[i + 1]) for i in range(6)]), (x, ya, z), (.055, .035, .02), ram, .0028)
+        hr = np.array((.026, .021, .024) if s.kumisan else (.0165, .0140, .0165)) * k; s.bola('hidung', 'kepala', (0, y0 - .031 * k, z + .004), hr, bahan('hidung ' + s.kulit, '#cc7440' if s.id != 'ijah' else '#b96c3e', .5, sss=.18, spek=.3), 32, 20)
         s.mulut(y0 - (.092 if s.kumisan else .064) * k)
         if s.telinga:
             r = np.array((.018, .042, .031)) * (k if s.id != 'darto' else 1.05)
@@ -83,7 +83,7 @@ class Tokoh(Balok):
     def b_rambut(s, warna):
         nm = 'rambut helai ' + warna; m = bpy.data.materials.get(nm)
         if m: return m
-        m = bpy.data.materials.new(nm); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']; p.inputs['Base Color'].default_value = (*lin(warna), 1); p.inputs['Roughness'].default_value = .42; p.inputs['Specular IOR Level'].default_value = .45; p.inputs['Anisotropic'].default_value = .5
+        m = bpy.data.materials.new(nm); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']; p.inputs['Base Color'].default_value = (*lin(warna), 1); p.inputs['Roughness'].default_value = .62; p.inputs['Specular IOR Level'].default_value = .28; p.inputs['Anisotropic'].default_value = .5
         c = n.new('ShaderNodeTexCoord'); g = n.new('ShaderNodeMapping'); g.inputs['Scale'].default_value = (260, 260, 14); l.new(c.outputs['Object'], g.inputs['Vector']); q = n.new('ShaderNodeTexNoise'); q.inputs['Scale'].default_value = 1; q.inputs['Detail'].default_value = 3; q.inputs['Distortion'].default_value = .4; l.new(g.outputs['Vector'], q.inputs['Vector'])
         b = n.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .55; b.inputs['Distance'].default_value = .002; l.new(q.outputs['Fac'], b.inputs['Height']); l.new(b.outputs['Normal'], p.inputs['Normal']); return m
     # ---------- lengan dan tangan: empat jari beralur + jempol, bisa menggenggam ----------
@@ -91,7 +91,7 @@ class Tokoh(Balok):
         a, L, B = s.u['a'], s.u['L'], s.u['B']; ys, yt = B - L * .47, B - L * .88
         for S, q in (('L', 1), ('R', -1)):
             x = s.pos['lengan.' + S][0]
-            s.blok('lengan atas', 'lengan.' + S, (x, (B + .004 + ys - a * .55) / 2, 0), (a, (B + .004 - ys + a * .55) / 2, a * 1.05), a * .62, atas, res=.006)
+            s.blok('lengan atas', 'lengan.' + S, (x, (B - .010 + ys - a * .55) / 2, 0), (a, (B - .010 - ys + a * .55) / 2, a * 1.05), a * .62, atas, res=.006)
             s.blok('lengan bawah', 'siku.' + S, (x, (ys + a * .55 + yt) / 2, 0), (a * .97, (ys + a * .55 - yt) / 2, a * 1.02), a * .50, bawah, res=.006)
             if manset: s.bagian('manset', 'siku.' + S, lambda p, v, w: kotak((x, yt + .016, 0), (a * .90, .022, a * .94), .016)(p, v, w) + .0012 * np.sin((np.arctan2(p - x, w)) * 34), (x, yt + .016, 0), (a, .026, a), manset, .004)
             r = a * .80; al = lambda w: .0035 * sum(np.exp(-((w - i * r * .47) / .0042) ** 2) for i in (-1, 0, 1))
@@ -143,7 +143,7 @@ class Tokoh(Balok):
         s.bagian('ciput', 'kepala', lambda x, y, z: np.maximum(np.maximum(kotak((0, y0, 0), K + .006, .1)(x, y, z), -buka(x, y + .010, .955)), y0 + K[1] * .38 - y), (0, y0, 0), K + .01, dalam, .0055)
         # kain leher dan dada: badan melebar ke bahu, bagian depan turun meruncing
         def dada(x, y, z):
-            v = np.clip((B + .055 - y) / (panjang + .055), 0, 1); rx = K[0] * .92 + (w + .034 - K[0] * .92) * ss(0, .75, v); rz = K[2] * .92 + (d + .036 - K[2] * .92) * ss(0, .8, v); o = kotak2(x, z - .004, rx, rz, np.minimum(rx, rz) * .72)
+            v = np.clip((B + .055 - y) / (panjang + .055), 0, 1); rx = K[0] * .92 + (w + .044 - K[0] * .92) * ss(0, .75, v); rz = K[2] * .92 + (d + .042 - K[2] * .92) * ss(0, .8, v); o = kotak2(x, z - .004, rx, rz, np.minimum(rx, rz) * .5)
             ujung = B - panjang * .42 - panjang * .58 * ss(.95, .0, np.abs(x) / (w + .03)) ** 1.2 * np.where(z > 0, 1, .55); lp = .0058 * np.sin((y * 1.15 - .75 * np.abs(x)) * 82 + 1.6 * np.sin(z * 14) + 1.2) * ss(B - panjang, B - panjang * .3, y)
             return smax(smax(o + lp, ujung - y, .016), y - B - .050, .03)
         s.bagian('kain dada', 'badan', dada, (0, B - panjang * .4, 0), (w + .05, panjang * .75, d + .05), b, .0055)
@@ -161,7 +161,7 @@ class Tokoh(Balok):
         A, B, c = np.array(A, float), np.array(B, float), np.array(arah, float) * lengkung; t = np.linspace(0, 1, n); return [tuple(A + (B - A) * i + c * math.sin(math.pi * i)) for i in t], [r * (1 - i ** 1.7) + .0022 for i in t]
     # ---------- tokoh ----------
     def darto(s):
-        u = s.u; w, d, P, B, K = u['w'], u['d'], u['P'], u['B'], np.array(u['K']); sr = kain('sarung', motif=_sarung, ukuran=.135, tekstur='rough_linen', skala=4, kuat=.35, kilau=.1); cok = kulit_kerut('sandal cokelat', '#4b2b1d')
+        u = s.u; w, d, P, B, K = u['w'], u['d'], u['P'], u['B'], np.array(u['K']); sr = kain('sarung', motif=lambda a, b: _sarung(a, b) * .62, ukuran=.105, tekstur='rough_linen', skala=4, kuat=.35, kilau=.1); cok = kulit_kerut('sandal cokelat', '#4b2b1d')
         c, h = (0, (P + B) / 2, 0), np.array((w, (B - P) / 2 + .012, d)); perut = lambda x, y, z: smin(kotak(c, h, .085)(x, y, z), ell(x, y, z, (0, P + .15, .040), (w * .98, .185, d + .035)), .06)
         s.bagian('badan', 'badan', lambda x, y, z: perut(x, y, z) + .007, c, (w, h[1], d + .07), s.kl, .0065); ribs = lambda x: .0010 * np.sin(x * 520)
         s.bagian('singlet', 'badan', lambda x, y, z: smax(smax(perut(x, y, z) + ribs(x), -elips(x, y - B - .010, .092, .105), .010), -elips(np.abs(x) - w - .012, y - B + .070, .070, .155), .010), c, (w, h[1], d + .07), kain('singlet', '#eee9df', skala=6), .0052)
@@ -191,32 +191,32 @@ class Tokoh(Balok):
             t = np.clip((P + .10 - y) / (P + .10 - y1), 0, 1); X = w + .004 + lebar * t; Z = d + .004 + lebar * .9 * t; return smax(kotak2(x, z, X, Z, .085) + ampl * np.sin(np.arctan2(x, z) * gel) * t ** 1.5, np.maximum(y1 - y, y - P - .10), .012)
         s.bagian('rok', 'rok', f, (0, (y1 + P + .1) / 2, 0), (w + lebar + .02, (P + .1 - y1) / 2 + .01, d + lebar + .02), b, .0065)
     def yati(s):
-        u = s.u; w, d, P, B = u['w'], u['d'], u['P'], u['B']; g = kain('gamis', motif=_bunga, ukuran=.20, tekstur='rough_linen', skala=4, kuat=.3); s.blok('badan', 'badan', (0, (P + B) / 2, 0), (w, (B - P) / 2 + .012, d), .075, g, res=.006)
-        s.rok(g, .105, .052); s.lengan(g, g); cok = kulit_kerut('sandal cokelat', '#4b2b1d'); s.alas('sandal', cok, cok, .12); s.jilbab(kain('hijab kuning', '#d9a32f', 'cotton_jersey', 5, .3), kain('ciput kuning', '#9c6f1c'), .20)
+        u = s.u; w, d, P, B = u['w'], u['d'], u['P'], u['B']; g = kain('gamis', motif=lambda a, b: _bunga(a, b) * .78, ukuran=.20, tekstur='rough_linen', skala=4, kuat=.3); s.blok('badan', 'badan', (0, (P + B) / 2, 0), (w, (B - P) / 2 + .012, d), .075, g, res=.006)
+        s.rok(g, .105, .052); s.lengan(g, g); cok = kulit_kerut('sandal cokelat', '#4b2b1d'); s.alas('sandal', cok, cok, .12); s.jilbab(kain('hijab kuning', '#c98d17', 'cotton_jersey', 5, .3), kain('ciput kuning', '#8a5d10'), .20)
     def rini(s):
-        u = s.u; w, d, P, B = u['w'], u['d'], u['P'], u['B']; k = kain('kardigan', '#76936a', 'knitted_fleece', 4.5, .9, ragam=.55); s.blok('kaus', 'badan', (0, (P + B) / 2 + .01, 0), (w - .004, (B - P) / 2 + .005, d - .002), .06, kain('kaus putih', '#efe9de', skala=6), res=.006)
+        u = s.u; w, d, P, B = u['w'], u['d'], u['P'], u['B']; k = kain('kardigan', '#58754a', 'knitted_fleece', 4.5, .9, ragam=.55); s.blok('kaus', 'badan', (0, (P + B) / 2 + .01, 0), (w - .004, (B - P) / 2 + .005, d - .002), .06, kain('kaus putih', '#efe9de', skala=6), res=.006)
         c, h = (0, (P + B) / 2 - .02, 0), (w + .012, (B - P) / 2 + .035, d + .014); yb = P - .055
         def kar(x, y, z):
             v = kotak(c, h, .062)(x, y, z); rus = .0016 * np.sin(np.where(np.abs(z) > d * .8, x, z) * 480) * ss(yb + .048, yb + .040, y); buka = np.abs(x) - .042 - .018 * ss(B - .30, B, y)
             return smax(v + rus, -np.maximum(buka, -z), .010) - .004 * ss(.030, .022, buka) * (z > 0)
         s.bagian('kardigan', 'badan', kar, c, (w + .03, h[1] + .01, d + .03), k, .0052); bn = bahan('kancing hijau', '#50694a', .4)
         for i in range(4): s.bola('kancing', 'badan', (.054, P - .02 + i * .085, d + .0195), (.0085, .0085, .0035), bn)
-        s.lengan(k, k, k); s.kaki(kain('celana krem', '#cdb99b', 'rough_linen', 5, .3), .100, lebar=1.0); s.alas('sepatu', kulit_kerut('sepatu putih', '#ece5d8', .45), kulit_kerut('sol cokelat', '#8f6a4a'), .085); s.jilbab(kain('hijab hijau', '#6c8f6f', 'cotton_jersey', 5, .3), kain('ciput hijau', '#8b7a5c'), .13); s.kacamata()
+        s.lengan(k, k, k); s.kaki(kain('celana krem', '#bfa684', 'rough_linen', 5, .3), .100, lebar=1.0); s.alas('sepatu', kulit_kerut('sepatu putih', '#ece5d8', .45), kulit_kerut('sol cokelat', '#8f6a4a'), .085); s.jilbab(kain('hijab hijau', '#50755a', 'cotton_jersey', 5, .3), kain('ciput hijau', '#8b7a5c'), .13); s.kacamata()
     def kacamata(s, warna='#2a1c16'):
         b = bahan('bingkai ' + warna, warna, .3, spek=.6); y, z, m, k = s.Hc + .001, s.zm + .018, s.u['mata'], s.u['K'][1] / .156; R = .0425 * k
         s.bagian('kacamata', 'kepala', lambda x, v, w: np.minimum(np.hypot(np.hypot(np.abs(x) - m, v - y) - R, w - z) - .0024, kap(np.abs(x), v, w, (0, y + .012, z + .003), (m - R + .001, y + .008, z), .0022)), (0, y, z), (m + .055, .055, .007), b, .0018)
         for q in (1, -1): s.bagian('gagang', 'kepala', lambda x, v, w: kap(x, v, w, (q * (m + R), y + .006, z), (q * (s.u['K'][0] - .004), y + .010, z - .040), .0022), (q * (m + R + .02), y, z - .02), (.04, .02, .035), b, .0018)
     def bimo(s):
-        u = s.u; w, d, P, B, K = u['w'], u['d'], u['P'], u['B'], np.array(u['K']); o = kain('hoodie', '#e2661a', 'cotton_jersey', 4.5, .55); rus = lambda x, z: .0014 * np.sin(np.where(np.abs(z) > d * .8, x, z) * 460)
+        u = s.u; w, d, P, B, K = u['w'], u['d'], u['P'], u['B'], np.array(u['K']); o = kain('hoodie', '#d9560b', 'cotton_jersey', 4.5, .55); rus = lambda x, z: .0014 * np.sin(np.where(np.abs(z) > d * .8, x, z) * 460)
         s.bagian('hoodie', 'badan', lambda x, y, z: smin(kotak((0, (P + B) / 2 + .01, 0), (w + .004, (B - P) / 2 + .002, d + .004), .070)(x, y, z), kotak((0, P + .06, 0), (w + .012, .070, d + .014), .055)(x, y, z), .05), (0, (P + B) / 2, 0), (w + .02, (B - P) / 2 + .02, d + .02), o, .006)
         s.bagian('karet', 'badan', lambda x, y, z: kotak((0, P - .012, 0), (w + .003, .024, d + .004), .014)(x, y, z) + rus(x, z), (0, P - .012, 0), (w + .01, .028, d + .012), o, .0042)
         zs = d + .012; s.bagian('saku', 'badan', lambda x, y, z: smax(kotak((0, P + .105, zs), (.105, .062, .010), .008)(x, y, z), (np.abs(x) + .62 * np.maximum(y - P - .085, 0) - .095), .006), (0, P + .105, zs), (.11, .07, .016), o, .004)
         # tudung terlipat di belakang leher dan bertemu di depan dada
         def tud(x, y, z):
-            v = smin(kotak((0, B + .012, -.030), (w * .82, .052, d * .86), .050)(x, y, z), ell(x, y, z, (0, B - .02, -d - .015), (w * .72, .085, .050)), .04); lub = elips(x, z - .030, .088, .108) + (B + .03 - y) * .55 * (y < B + .03)
-            return smax(v, -np.maximum(lub, -.2 - y), .022)
-        s.bagian('tudung', 'badan', tud, (0, B, -.02), (w, .11, d + .06), o, .0055)
-        for q in (1, -1): s.bagian('tali', 'badan', lambda x, y, z: smin(kap(x, y, z, (q * .030, B - .035, d + .010), (q * .034, B - .175, d + .013), .0052), kap(x, y, z, (q * .034, B - .172, d + .013), (q * .034, B - .188, d + .013), .0085), .003), (q * .032, B - .11, d + .012), (.016, .095, .014), kain('tali hoodie', '#ee8238'), .0033)
+            tg = B + .026 - .040 * ss(-.02, d, z); cincin = np.hypot((np.hypot(x / .118, (z + .006) / (d + .004)) - 1) * .115, (y - tg) * .62) - .030; blk = ell(x, y, z, (0, B - .035, -d - .012), (w * .66, .085, .046))
+            return smin(cincin, blk, .035) - .004 * np.sin(np.arctan2(x, z) * 7) * (z < 0)
+        s.bagian('tudung', 'badan', tud, (0, B, -.01), (w, .125, d + .055), o, .0055)
+        for q in (1, -1): s.bagian('tali', 'badan', lambda x, y, z: smin(kap(x, y, z, (q * .030, B - .035, d + .010), (q * .034, B - .175, d + .013), .0052), kap(x, y, z, (q * .034, B - .172, d + .013), (q * .034, B - .188, d + .013), .0085), .003), (q * .032, B - .11, d + .012), (.016, .095, .014), kain('tali hoodie', '#e87424'), .0033)
         s.lengan(o, o, o); s.kaki(kain('celana navy', '#2c3550', 'denim_fabric', 4, .35), .095, kain('celana navy', '#2c3550')); hj = kulit_kerut('sandal hijau', '#3c5f3a', .6); s.alas('sandal', hj, hj, .08); rng = np.random.default_rng(11); G = []
         # poni menyapu ke kiri foto, samping acak, jambul di puncak
         for i in range(9):
@@ -227,21 +227,21 @@ class Tokoh(Balok):
         for i in range(8): a = 2 * math.pi * i / 8 + .3; G.append(s.gumpal((.02 * math.cos(a), .165, .02 * math.sin(a) - .01), (.095 * math.cos(a), .182 + rng.uniform(-.004, .012), .095 * math.sin(a) - .005), .030, .018))
         for i in range(8): x = -.12 + .24 * i / 7; G.append(s.gumpal((x * .8, .11, -.120), (x * 1.05, -.075 + rng.uniform(-.015, .015), -.160), .032, .018, (0, 0, -1)))
         G += [s.gumpal((.030, .170, .000), (.046, .262, .020), .021, .016, (1, 0, 0), 7), s.gumpal((.012, .172, .000), (-.050, .238, .030), .018, .022, (0, 1, 0), 7), s.gumpal((.050, .168, -.01), (.112, .222, .005), .017, .012, (0, 1, 0), 6)]
-        gr = lambda x, z: -.085 + .100 * ss(-.11, -.03, z) + (.095) * ss(.02, .13, z); s.helai(G, lambda x, y, z: smax(kotak((0, .006, -.006), K + .014, .10)(x, y, z), (gr(x, z) - y) * .8, .014), luas=.12)
+        gr = lambda x, z: -.085 + .100 * ss(-.11, -.03, z) + (.095) * ss(.02, .13, z); s.helai(G, lambda x, y, z: smax(kotak((0, .006, -.006), K + .014, .10)(x, y, z), (gr(x, z) - y) * .8, .014), luas=.12, k=.005, res=.0048)
     def cici(s):
-        u = s.u; w, d, P, B = u['w'], u['d'], u['P'], u['B']; g = kain('kaus garis', motif=_garis, ukuran=.050, w=8, h=256, skala=6, kuat=.3); m = kain('denim', '#36618f', 'denim_fabric', 5, .7, ragam=.6); bn = kain('benang', '#cf9a52'); s.blok('kaus', 'badan', (0, (P + B) / 2, 0), (w, (B - P) / 2 + .006, d), .055, g, res=.005)
+        u = s.u; w, d, P, B = u['w'], u['d'], u['P'], u['B']; g = kain('kaus garis', motif=_garis, ukuran=.050, w=8, h=256, skala=6, kuat=.3); m = kain('denim', '#2d5580', 'denim_fabric', 5, .7, ragam=.6); bn = kain('benang', '#cf9a52'); s.blok('kaus', 'badan', (0, (P + B) / 2, 0), (w, (B - P) / 2 + .006, d), .055, g, res=.005)
         s.blok('pinggang', 'badan', (0, P + .030, 0), (w + .007, .060, d + .007), .036, m, res=.005); s.blok('ban', 'badan', (0, P + .078, 0), (w + .010, .013, d + .010), .010, m, res=.004)
         s.blok('dada', 'badan', (0, P + .155, d * .55), (w * .68, .078, d * .45 + .011), .018, m, res=.0045); s.blok('saku', 'badan', (0, P + .140, d + .011), (.046, .036, .005), .005, m, res=.0032)
         for y in (P + .171, P + .165): s.blok('jahitan', 'badan', (0, y, d + .0160), (.042, .0010, .0010), .0009, bn, res=.0009)
         for q in (1, -1):
             s.blok('tali', 'badan', (q * w * .56, B - .050, 0), (.018, .066, d + .010), .010, m, res=.0045); s.bola('kancing', 'badan', (q * w * .56, P + .208, d + .0135), (.0135, .0135, .005), bahan('kancing kuningan', '#b8793a', .3, spek=.7))
-        s.lengan(g, g); s.kaki(m, .080, m, lebar=.98); s.alas('sepatu', kain('sepatu merah', '#bf2f2b', 'cotton_jersey', 6, .3), kulit_kerut('sol putih', '#f1ebe0'), .06); s.jilbab(kain('hijab merah muda', '#db7488', 'cotton_jersey', 5, .3), kain('ciput merah muda', '#a84c5c'), .115)
+        s.lengan(g, g); s.kaki(m, .080, m, lebar=.98); s.alas('sepatu', kain('sepatu merah', '#bf2f2b', 'cotton_jersey', 6, .3), kulit_kerut('sol putih', '#f1ebe0'), .06); s.jilbab(kain('hijab merah muda', '#cf5f76', 'cotton_jersey', 5, .3), kain('ciput merah muda', '#963e4f'), .115)
     def ijah(s):
         """Nenek Ijah tidak punya foto; bajunya mengikuti desain di tokoh/nenek-ijah.png."""
-        u = s.u; w, d, P, B, K = u['w'], u['d'], u['P'], u['B'], np.array(u['K']); _bunga2 = lambda a, b: np.clip(_bunga(a, b) * np.array(lin('#4f7d57')) / lin('#87506f'), 0, .9)
-        g = kain('kebaya', motif=_bunga2, ukuran=.15, tekstur='rough_linen', skala=4, kuat=.3); s.blok('badan', 'badan', (0, (P + B) / 2 - .01, 0), (w, (B - P) / 2 + .03, d), .075, g, res=.006); s.rok(kain('jarik', motif=_batik, ukuran=.16, tekstur='rough_linen', skala=4, kuat=.3), .11, .018, 7, .003); s.lengan(g, g); hj = kulit_kerut('sandal cokelat', '#4b2b1d'); s.alas('sandal', hj, hj, .12)
+        u = s.u; w, d, P, B, K = u['w'], u['d'], u['P'], u['B'], np.array(u['K']); _bunga2 = lambda a, b: _bunga_warna(a, b, '#7fa37a')
+        g = kain('kebaya', motif=_bunga2, ukuran=.15, tekstur='rough_linen', skala=4, kuat=.3); s.blok('badan', 'badan', (0, (P + B) / 2 - .01, 0), (w, (B - P) / 2 + .03, d), .075, g, res=.006); s.rok(kain('jarik', motif=_batik, ukuran=.105, tekstur='rough_linen', skala=4, kuat=.3), .11, .018, 7, .003); s.lengan(g, g); hj = kulit_kerut('sandal cokelat', '#4b2b1d'); s.alas('sandal', hj, hj, .12)
         gr = lambda x, z: -.06 + .09 * ss(-.10, -.02, z) + (.085 - .055 * ss(.03, .152, np.abs(x))) * ss(.0, .13, z); G = [s.gumpal((q * .006, .150, .118 - i * .03), (q * .158, .055 - i * .012, .100 - i * .045), .017, .026, (0, 1, .3), 6) for q in (1, -1) for i in range(5)]
-        s.helai(G, lambda x, y, z: smax(smin(kotak((0, .003, -.006), K + .009, .10)(x, y, z), ell(x, y, z, (0, .075, -K[2] - .038), (.062, .058, .050)), .012), (gr(x, z) - y) * .8 * (z > -.12), .012))
+        s.helai(G, lambda x, y, z: smax(smin(kotak((0, .003, -.006), K + .009, .10)(x, y, z), ell(x, y, z, (0, K[1] + .026, -.075), (.066, .054, .060)), .012), (gr(x, z) - y) * .8, .012))
         # keriput halus di pipi dan dahi
         kr = bahan('keriput', '#b9744a', .7); y0 = s.Hc
         for q in (1, -1): s.bagian('keriput', 'kepala', lambda x, y, z: np.minimum(kap(x, y, z, (q * .046, y0 - .040, s.zm), (q * .058, y0 - .066, s.zm), .0013, .0008), kap(x, y, z, (q * .090, y0 + .012, s.zm - .004), (q * .102, y0 + .018, s.zm - .009), .0012, .0008)), (q * .07, y0 - .025, s.zm), (.04, .055, .012), kr, .0012)
@@ -251,6 +251,8 @@ class Tokoh(Balok):
         for S, q in (('L', 0), ('R', math.pi)):
             a = math.sin(f + q); s.gerak('paha.' + S, 26 * a * besar); s.gerak('lutut.' + S, -max(0, math.cos(f + q)) * 42 * besar - 4 * besar); s.gerak('kaki.' + S, (10 * a) * besar); s.ayun(S, -24 * a * besar, 4, 12 * besar)
         s.p['badan'].location.z = s.u['P'] + .012 * abs(math.cos(f)) * besar; s.gerak('badan', 0, 0, 4 * math.sin(f) * besar)
+def _bunga_warna(u, v, dasar):
+    c = _bunga(u, v); a, p = lin('#87506f'), lin('#f3dfc0'); m = np.clip(1 - np.linalg.norm(c - a, axis=-1) / np.linalg.norm(p - a), 0, 1)[..., None]; return c * .92 + (lin(dasar) - a * .92) * m
 def _batik(u, v):
     c = np.zeros(u.shape + (3,)) + lin('#4a2a17'); k = np.sin(2 * np.pi * (u + v)) * np.sin(2 * np.pi * (u - v)); c = c + (lin('#c98f45') - c) * ss(.35, .45, k)[..., None]; c = c + (lin('#e8cf9d') - c) * (1 - ss(.03, .06, np.abs(k + .1)))[..., None]
     L = np.hypot(((u * 2) % 1) - .5, ((v * 2) % 1) - .5); return c + (lin('#2a160c') - c) * (1 - ss(.05, .08, L))[..., None]

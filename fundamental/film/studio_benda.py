@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import benda as 
 id, keluar, L, T, S, W = sys.argv[sys.argv.index('--') + 1:]; bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; b = B.SEMUA[id](); os.makedirs(keluar, exist_ok=True); print('BAGIAN', id, len(b.o), 'poros:', ', '.join(b.p))
 # sudut pandang mengikuti foto asli: (arah kamera, titik pandang, lebar bidang)
-K = dict(kipas=((-.45, -1, .12), (0, 0, .72), 1.55), kompor=((-.28, -1, .72), (0, 0, .07), .92), gayung=((.02, -1, .55), (.035, 0, .05), .36), keran=((.5, -1, .25), (0, -.03, -.03), .22), bak=((-.35, -1, .8), (0, 0, .42), 1.65), jam=((.25, -1, .1), (0, 0, 0), .42), wajan=((-.45, -1, .75), (0, 0, .07), .75), pintu=((.18, -1, .02), (0, 0, 1.2), 2.75))[id]
+K = dict(kipas=((-.55, -1, .10), (0, 0, 1.02), .82), kompor=((-.28, -1, .72), (0, 0, .07), 1.12), gayung=((.02, -1, .42), (.065, 0, .05), .44), keran=((.5, -1, .25), (0, -.03, -.03), .22), bak=((-.35, -1, .8), (0, 0, .42), 1.65), jam=((.25, -1, .1), (0, 0, 0), .42), wajan=((-.45, -1, .75), (0, 0, .07), .75), pintu=((.18, -1, .02), (0, 0, 1.2), 2.75))[id]
 d, p, w = Vector(K[0]).normalized(), Vector(K[1]), K[2]; c = bpy.data.cameras.new('k'); c.lens = 70; c.sensor_width = 36; o = bpy.data.objects.new('k', c); sc.collection.objects.link(o); sc.camera = o; o.location = p + d * w * 70 / 36; o.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
 dinding = id in ('keran', 'jam', 'pintu'); n = 24; P, F = [], []
 pr = [(-6, 0), (1.2, 0)] + [(1.2 + 1.2 * math.sin(a), 1.2 - 1.2 * math.cos(a)) for a in [math.pi / 2 * i / n for i in range(1, n + 1)]] + [(2.4, 6)]
