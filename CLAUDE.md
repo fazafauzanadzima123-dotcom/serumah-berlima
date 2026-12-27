@@ -27,6 +27,7 @@ Part 1 versi balok halus dinilai jelek dan diganti.
 - Tempat, bahan, dan cahaya realistis seperti film.
 - Tempo santai, bercerita lewat dialog dengan suara di `suara.json`.
 - Satu video utuh 2-3 menit, bukan dipecah menjadi beberapa part.
+- Penutup wajib di setiap video (keputusan pengguna, 28 Desember 2026): gambar terakhir yang jelas memudar pelan, musik berhenti dan tersisa suasana lembut, lalu muncul ayat Al-Qur'an yang sesuai hikmah cerita: tulisan Arab, arti terjemahan Kemenag, nama surah dan nomor ayat. Buat dengan `python3 fundamental/film/penutup.py masuk.mp4 keluar.mp4 49:6` di server. Teks ayat hanya dari `fundamental/film/ayat.json`, jangan diketik tangan. Potongan ayat harus utuh maknanya. Selalu lihat hasil gambarnya: huruf Arab harus bersambung dan harakatnya lengkap. Jangan memakai suara AI untuk membaca ayat Arab. Uji: `gh workflow run penutup.yml -f ayat=49:6`.
 - Acuan utama: `artemnovitckii/claude-animation-skills` (MIT), bagian `skills/roblox`: bentuk badan, wajah, pose, dan perlengkapan tokoh. Kodenya Three.js, jadi bentuk dan posenya dipindahkan ke Blender. Tidak berisi aset Roblox.
 - `EL4CTEO/blender-skills` (MIT): bahan, cahaya realistis, dan pemeriksaan render di Blender 5.3.
 - Pelengkap: `CocajolaOffical/town-story-engine` (MIT) untuk cara kamera, gerak jalan, dan efek suara. Aset Roblox di dalamnya tidak dipakai.
@@ -55,7 +56,8 @@ Render dan kode dikerjakan di server, bukan di laptop pengguna. Folder `C:\no na
 - `fundamental/`: foto acuan dan file kerja. Jangan menaruh dokumen aturan atau rencana di sini.
 - `fundamental/tokoh/`: gambar tiap tokoh gaya balok halus (27 Desember 2026), akan diganti ke gaya kotak Roblox. Desain sendiri: jangan memakai nama, logo, atau aset Roblox.
 - `fundamental/rumah/rumah-3d.glb`: rumah 3D untuk semua adegan rumah.
-- `fundamental/video-01/naskah.md`: naskah video pertama, sudah disetujui.
+- `fundamental/ibu-minta-transfer/naskah.md`: naskah video pertama yang dipilih pengguna (28 Desember 2026). "Siapa di Kamar Mandi?" di `video-01` tidak dilanjutkan.
+- `fundamental/video-01/naskah.md`: naskah lama, tidak dilanjutkan.
 - `fundamental/blender/balok.py`: pembuat lima anggota keluarga gaya balok (badan, rambut, ekspresi, bentuk mulut, poros gerak). Ubah tokoh di sini, bukan di file `.blend`.
 - `fundamental/blender/panggung.py`: panggung rumah, kamera, lampu, dan gerak tokoh (`Panggung`, `Pemain`).
 - `fundamental/video-01/partN.py`, `partN.json`, `suaraN.py`: animasi, waktu, serta suara dan teks tiap part.
