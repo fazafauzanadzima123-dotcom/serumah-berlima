@@ -57,7 +57,7 @@ Render dan kode dikerjakan di server, bukan di laptop pengguna. Folder `C:\no na
 - `fundamental/`: foto acuan dan file kerja. Jangan menaruh dokumen aturan atau rencana di sini.
 - `fundamental/tokoh/`: gambar tiap tokoh gaya balok halus (27 Desember 2026), akan diganti ke gaya kotak Roblox. Desain sendiri: jangan memakai nama, logo, atau aset Roblox.
 - `fundamental/rumah/rumah-3d.glb`: rumah 3D untuk semua adegan rumah.
-- `fundamental/buku-utang/naskah.md`: naskah "Buku Utang Ayah", 3 part. Cerita di `video-01` tidak dilanjutkan.
+- `fundamental/kacamata-ayah/naskah.md`: naskah "Kacamata Ayah Ketinggalan", 3 part, topik pilihan pengguna. Cerita di `video-01` tidak dilanjutkan.
 - `fundamental/video-01/naskah.md`: naskah lama, tidak dilanjutkan.
 - `fundamental/blender/balok.py`: pembuat lima anggota keluarga gaya balok (badan, rambut, ekspresi, bentuk mulut, poros gerak). Ubah tokoh di sini, bukan di file `.blend`.
 - `fundamental/blender/panggung.py`: panggung rumah, kamera, lampu, dan gerak tokoh (`Panggung`, `Pemain`).
