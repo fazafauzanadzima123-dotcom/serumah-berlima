@@ -4,9 +4,9 @@ Kanal YouTube animasi 3D keluarga. Balas pengguna dalam bahasa Indonesia.
 
 ## Alat
 
-Semua model, animasi, dan render 3D dibuat di **Blender 5.3** lewat skrip Python (`bpy`), dijalankan tanpa jendela:
+Semua model, animasi, dan render 3D dibuat di **Blender 5.3** lewat skrip Python (`bpy`), dijalankan tanpa jendela di server:
 
-    "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P skrip.py -- argumen
+    blender -b --factory-startup --gpu-backend vulkan -P skrip.py -- argumen
 
 Jangan membuat model atau animasi baru dengan Three.js. Kode Three.js di `fundamental/sumber-3d` hanya sumber lama. Bentuknya boleh dipindahkan ke Blender lewat GLB.
 
@@ -17,24 +17,28 @@ Pendukung yang dipakai bila cocok:
 - **faster-whisper** (Python): waktu tiap kata, untuk teks dialog dan gerak mulut.
 - **Python + numpy**: musik dan efek suara buatan sendiri, bebas hak cipta.
 
-Kalau ada teknologi lain yang lebih baik untuk suatu tahap, uji dulu di laptop ini, lalu usulkan ke pengguna. Kalau alat yang dipakai berbeda dari rencana, beri tahu pengguna sebelum mengerjakan.
+Kalau ada teknologi lain yang lebih baik untuk suatu tahap, uji dulu di server, lalu usulkan ke pengguna. Kalau alat yang dipakai berbeda dari rencana, beri tahu pengguna sebelum mengerjakan.
 
-## Batas laptop
+## Server cloud
 
-Intel N100, RAM 7,7 GB, GPU Intel UHD, tanpa kartu grafis terpisah.
+Render dan kode dikerjakan di server, bukan di laptop pengguna. Folder `C:\no name` di laptop hanya berisi video jadi (`video/`) dan file ini.
 
-- Pakai mesin render **EEVEE**.
-- Terukur pada adegan rumah lengkap, 720x1280: 16 sampel 6,4 detik per frame, 32 sampel 14,4 detik. Frame pertama sekitar 50 detik.
-- Jalankan satu render saja dalam satu waktu. Render ke urutan PNG supaya bisa dilanjutkan kalau terputus, baru gabungkan dengan ffmpeg.
-- Uji satu gambar diam dan potongan pendek sebelum render panjang.
+- Repo privat GitHub `serumah-berlima` menyimpan semua kode, tokoh, rumah, dan suara. Ubah kode di klon sementara, lalu push.
+- Render: `gh workflow run render.yml -f part=1`. Pilihan: `sampel`, `lebar`, `tinggi`, `pembagian` (daftar mesin paralel), `cadangan` (tag rilis berisi `frame.tar` dengan frame yang sudah jadi).
+- Ambil hasil: `gh run download <id> -n video`. Periksa videonya, lalu salin ke `C:\no name\video`.
+- Mesin render EEVEE dengan `--gpu-backend vulkan` di prosesor server. Terukur 540x960, 8 sampel: sekitar 13 sampai 21 detik per frame per mesin.
+- Batas gratis repo privat sekitar 2.000 menit server per bulan, dihitung dari semua mesin. Satu part versi kasar sekitar 200 menit. Hitung dulu sebelum render versi akhir, dan jangan sampai berbayar.
+- Uji beberapa gambar diam sebelum render panjang.
 
-## Folder
+## Folder (di repo)
 
 - `fundamental/`: foto acuan dan file kerja. Jangan menaruh dokumen aturan atau rencana di sini.
 - `fundamental/tokoh/`: gambar tiap tokoh gaya **balok halus**, tampilan tetap kanal sejak 27 Desember 2026. Desain sendiri: jangan memakai nama, logo, atau aset Roblox.
 - `fundamental/rumah/rumah-3d.glb`: rumah 3D untuk semua adegan rumah.
 - `fundamental/video-01/naskah.md`: naskah video pertama, sudah disetujui.
 - `fundamental/blender/balok.py`: pembuat lima anggota keluarga gaya balok (badan, rambut, ekspresi, bentuk mulut, poros gerak). Ubah tokoh di sini, bukan di file `.blend`.
+- `fundamental/blender/panggung.py`: panggung rumah, kamera, lampu, dan gerak tokoh (`Panggung`, `Pemain`).
+- `fundamental/video-01/partN.py`, `partN.json`, `suaraN.py`: animasi, waktu, serta suara dan teks tiap part.
 - `fundamental/blender/warga.py`: dua belas warga kampung gaya balok beserta barang bawaannya. `buat(id)` membuat tokoh mana pun.
 - `fundamental/blender/studio_balok.py`: foto studio (mode `tegak`, `pose`, `ekspresi`, `dekat`, `putar`, `warga`, `potret`).
 - `fundamental/blender/tokoh.py`: fungsi bentuk, bahan, dan motif yang dipakai `balok.py`. Kelas `Tokoh` di dalamnya adalah gaya lama; jangan dipakai.
