@@ -19,6 +19,6 @@ def lampu(a, e, u, wr):
 lampu((-1.6, -1.3, 1.7), 95, .9, (1, .90, .78)); lampu((1.8, -1.2, .7), 26, 1.6, (.78, .88, 1)); lampu((.4, 1.1, 1.8), 40, .8, (1, .95, .9))
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; bg = sc.world.node_tree.nodes['Background']; e = sc.world.node_tree.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(os.path.join(os.path.dirname(B.ASET), 'langit', 'garden_nook.hdr')); sc.world.node_tree.links.new(e.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .35
 sc.render.engine = 'CYCLES'; y = sc.cycles; y.device = 'CPU'; y.samples = int(S); y.use_denoising = True; y.denoiser = 'OPENIMAGEDENOISE'; y.max_bounces = 8; y.use_adaptive_sampling = True; sc.render.use_persistent_data = True
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.render.resolution_x, sc.render.resolution_y = int(L), int(T); sc.render.use_motion_blur = False
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.render.resolution_x, sc.render.resolution_y = int(L), int(T); sc.render.use_motion_blur = False; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92
 for i, t in enumerate(W.split(',')):
-    b.gerakkan(float(t)); sc.render.filepath = os.path.join(keluar, f'{id}-{i}.png'); m = time.time(); bpy.ops.render.render(write_still=True); print('GAMBAR', id, t, round(time.time() - m, 1), 's')
+    b.gerakkan(float(t)); sc.render.filepath = os.path.join(keluar, f'{id}-{i}.jpg'); m = time.time(); bpy.ops.render.render(write_still=True); print('GAMBAR', id, t, round(time.time() - m, 1), 's')
