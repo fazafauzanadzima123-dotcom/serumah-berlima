@@ -21,7 +21,7 @@ Kalau ada teknologi lain yang lebih baik untuk suatu tahap, uji dulu di server, 
 
 ## Server cloud
 
-Render dan kode dikerjakan di server, bukan di laptop pengguna. Folder `C:\no name` di laptop hanya berisi video jadi (`video/`) dan file ini.
+Render dan kode dikerjakan di server, bukan di laptop pengguna. Folder `C:\no name` di laptop berisi video jadi (`video/`), file ini, dan salinan `fundamental/` yang ingin disimpan pengguna: jangan dihapus. Versi utama tetap yang di repo.
 
 - Repo privat GitHub `serumah-berlima` menyimpan semua kode, tokoh, rumah, dan suara. Ubah kode di klon sementara, lalu push.
 - Render: `gh workflow run render.yml -f part=1`. Pilihan: `sampel`, `lebar`, `tinggi`, `pembagian` (daftar mesin paralel), `cadangan` (tag rilis berisi `frame.tar` dengan frame yang sudah jadi).
