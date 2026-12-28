@@ -4,6 +4,7 @@ SINI = os.path.dirname(os.path.abspath(__file__)); FPS = 24
 UCAP = {'40-darto': 8.6, '41-darto': 21.0, '42-darto': 30.4, '43-darto': 49.6, '44-rini': 52.5, '45-darto': 55.4, '46-rini': 57.9, '47-darto': 65.2, '48-rini': 69.6, '49-darto': 84.5, '50-cici': 92.8, '51-rini': 100.4, '52-darto': 106.8}
 ADEGAN = {'teras': (0., 79.), 'kasur': (79., 119.)}
 SELESAI = 119.
+AYAT = '17:24'     # penutup setelah gambar terakhir
 KATA = json.load(open(os.path.join(SINI, 'kata3.json'), encoding='utf-8'))
 def eja(k, s): KATA[k] = {**KATA.get(k, {}), 'kata': [[w, a, z] for w, a, z in s]}
 # kalimat yang dieja pelan: batas kata dari pembuat suaranya, lebih tepat daripada hasil pendengaran

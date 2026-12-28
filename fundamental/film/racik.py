@@ -1,5 +1,5 @@
 """Peracik suara satu part: empat lapisan (dialog, efek, suasana, musik), campuran akhir, dan teks dialog .ass."""
-import wave, numpy as np
+import os, wave, numpy as np
 from bunyi import *
 
 class Racik:
@@ -10,7 +10,9 @@ class Racik:
     def lapis(R, a, b, s, v, masuk=.5, keluar=.5): t = waktu(len(s) / L + 1)[:len(s)]; R.tambah(a, b, s * np.minimum(1, t / masuk) * np.minimum(1, (t[-1] - t) / keluar), v)
     def e(R, t, s, v=1., arah=0.): R.tambah(R.efek, t, s, v, arah)
     def ucapan(R, pan={}, keras={}, ruang=lambda t: .12):
-        for k, t in R.W.UCAP.items(): x = baca(f'suara/{k}.mp3'); x = x / np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) * keras.get(k, .11); R.tambah(R.dialog, t, gema(x, .5, ruang(t)), 1, pan.get(k, 0))
+        for k, t in R.W.UCAP.items():
+            if not os.path.exists(f'suara/{k}.mp3'): print('BELUM ADA SUARA', k); continue
+            x = baca(f'suara/{k}.mp3'); x = x / np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) * keras.get(k, .11); R.tambah(R.dialog, t, gema(x, .5, ruang(t)), 1, pan.get(k, 0))
     def ringan(R, a, z, v=1., bpm=92, gam=False):
         """Petikan ringan; gam=True memakai gambang untuk nada utamanya."""
         b = 60 / bpm; A = [(60, 64, 67), (57, 60, 64), (53, 57, 60), (55, 59, 62)]; mel = [76, 0, 79, 76, 0, 74, 72, 0, 72, 0, 76, 72, 0, 71, 69, 0, 69, 0, 72, 77, 0, 76, 74, 0, 74, 0, 71, 74, 0, 79, 77, 0]; i = 0

@@ -59,10 +59,11 @@ jobs:
         with: {name: gambar, path: jpg, run-id: "${{ inputs.tambah }}", github-token: "${{ github.token }}"}
       - name: Gabung
         run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy --break-system-packages
-          cd "fundamental/${{ inputs.cerita }}"; P=${{ inputs.part }}; S=${{ inputs.langkah }}; python3 suara$P.py; T=$(python3 -c "import waktu$P as W; print(W.SELESAI)"); N=$(python3 -c "print(len(range(0, round($T*24), $S)))")
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy pillow fonttools --break-system-packages
+          cd "fundamental/${{ inputs.cerita }}"; P=${{ inputs.part }}; S=${{ inputs.langkah }}; python3 suara$P.py; T=$(python3 -c "import waktu$P as W; print(W.SELESAI)"); N=$(python3 -c "print(len(range(0, round($T*24), $S)))"); AYAT=$(python3 -c "import waktu$P as W; print(getattr(W, 'AYAT', ''))"); if [ -z "$AYAT" ]; then PUDAR=",fade=t=out:st=$(python3 -c "print($T-.7)"):d=0.7"; fi
           mkdir urut; i=0; for f in $(ls ../../jpg/*.jpg | sort); do ln -s "$PWD/$f" urut/$(printf %05d $i).jpg; i=$((i+1)); done; echo "gambar $i dari $N"; test $i -eq $N
-          ffmpeg -y -v error -framerate 24/$S -i urut/%05d.jpg -i part$P.wav -vf "scale=1080:1920:flags=lanczos:in_range=pc:out_range=tv,ass=part$P.ass:fontsdir=../sumber-3d,fade=t=out:st=$(python3 -c "print($T-.7)"):d=0.7,format=yuv420p" -r 24 -c:v libx264 -preset slow -crf 17 -color_range tv -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:a aac -b:a 192k -t $T -movflags +faststart video.mp4
+          ffmpeg -y -v error -framerate 24/$S -i urut/%05d.jpg -i part$P.wav -vf "scale=1080:1920:flags=lanczos:in_range=pc:out_range=tv,ass=part$P.ass:fontsdir=../sumber-3d$PUDAR,format=yuv420p" -r 24 -c:v libx264 -preset slow -crf 17 -color_range tv -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:a aac -b:a 192k -t $T -movflags +faststart video.mp4
+          if [ -n "$AYAT" ]; then python3 ../film/penutup.py video.mp4 utuh.mp4 "$AYAT"; mv utuh.mp4 video.mp4; T=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4); fi
           mkdir tinjau; ffmpeg -y -v error -i video.mp4 -vf scale=360:-2 -c:v libx264 -crf 30 -c:a aac -b:a 96k tinjau/kecil.mp4
           for ((k=0; k*16<${T%.*}; k++)); do ffmpeg -y -v error -ss $((k*16)) -t 16 -i video.mp4 -vf "fps=2,scale=240:-1,tile=8x4" -frames:v 1 -q:v 4 tinjau/lembar$k.jpg; done
           ffmpeg -hide_banner -i video.mp4 -af ebur128 -f null - 2>&1 | grep -E "I:|LRA:|Peak" | tail -3 || true
