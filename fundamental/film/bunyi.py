@@ -39,3 +39,13 @@ def piano(n, d=3., v=1.): f = hz(n); t = waktu(d); return v * sum(a * np.sin(2 *
 def gambang(n, d=.45, v=1.): f = hz(n); t = waktu(d); return v * (np.sin(2 * np.pi * f * t) * np.exp(-t * 11) + .35 * np.sin(2 * np.pi * f * 3.95 * t) * np.exp(-t * 32)) * np.minimum(1, t * 900)
 def dawai(n, d, v=1.):
     t = waktu(d); f = hz(n); return v * sum(np.sin(2 * np.pi * f * k * t * (1 + s) + p + .25 * np.sin(2 * np.pi * 5 * t)) / k ** 1.7 for k in (1, 2, 3, 4) for s, p in ((0, 0), (.0021, 1), (-.0019, 2))) / 3 * np.minimum(1, t / 1.2) * np.minimum(1, (d - t) / 1.2)
+# tambahan Part 2 dan 3
+def kompor(d): return derau(d, 180, 1400) * (1 + .15 * np.sin(2 * np.pi * 7 * waktu(d)))
+def aduk(d=.6): t = waktu(d); return .10 * derau(d, 150, 900) * np.sin(np.pi * t / d) ** 2 + .02 * derau(d, 1500, 4000) * np.sin(np.pi * t / d) ** 4
+def kipas(d, mulai=0.):
+    """Dengung motor dan embusan baling-baling; mulai = lama putaran naik (detik)."""
+    t = waktu(d); r = np.minimum(1, t / mulai) if mulai else np.ones(len(t)); p = 2 * np.pi * np.cumsum(r) / L; return (.35 * np.sin(100 * p) + .18 * np.sin(200 * p) + .5 * derau(d, 150, 1300) * (1 + .3 * np.sin(24 * p))) * r
+def meong(d=.75):
+    t = waktu(d); f = np.interp(t / d, [0, .25, .55, 1], [520, 760, 700, 430]); p = 2 * np.pi * np.cumsum(f) / L; return sum(a * np.sin(k * p) for k, a in ((1, .5), (2, .8), (3, .45), (4, .2), (5, .1))) * np.sin(np.pi * t / d) ** .8 * .4
+def tetes(): t = waktu(.12); f = g.uniform(900, 1700); return np.sin(2 * np.pi * (f * t + 2600 * t ** 2)) * np.exp(-t * 45) * np.minimum(1, t * 900)
+def kaleng(k=1.): x = denting(1150, .45, .6); y = denting(1830, .45, .35); return k * (x + y)
