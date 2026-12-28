@@ -27,7 +27,7 @@ def pulpen():
     r = kosong('pulpen'); baru(kawat([[(0, 0, .012), (0, 0, .125)]], .0040, bahan('pulpen', '#1c3f95', .25)), induk=r); baru(bubut([(0, 0), (.0035, .013)], bahan('ujung pulpen', '#c9ccd0', .2, 1.), 16), induk=r); return r
 def kacamata_ayah(s=1.):
     """Bingkai cokelat tua dengan lensa bening. Titik asal di tengah jembatan; gagang ke belakang (+Y)."""
-    r = kosong('kacamata'); b = bahan('bingkai ayah', '#3a2013', .22, lapis=.6); k = .046 * s; m = .061 * s; kaca = bahan('lensa bening', '#ffffff', .02, tembus=1., alfa=.18)
+    r = kosong('kacamata'); b = bahan('bingkai ayah', '#3a2013', .22, lapis=.6); k = .046 * s; m = .061 * s; kaca = bahan('lensa bening', '#ffffff', .02, tembus=1., alfa=.18) if os.environ.get('CEPAT') != '1' else bahan('lensa bening', '#ffffff', .02, alfa=.05)
     for q in (1, -1):
         baru(kawat([[(q * m + k * 1.06 * math.cos(a), 0, k * .90 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)]], .0038 * s, b, True), induk=r); baru(bubut([(0, .0006), (k * .95, .0006), (k * .95, -.0006), (0, -.0006)], kaca, 40, 'y'), induk=r, skala=(1.04, 1, .9))
         baru(kawat([[(q * (m + k), 0, .010 * s), (q * (m + k + .012 * s), .012 * s, .012 * s), (q * (m + k + .013 * s), .15 * s, .010 * s), (q * (m + k + .012 * s), .185 * s, -.016 * s)]], .0032 * s, b), induk=r)

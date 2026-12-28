@@ -7,6 +7,7 @@ on:
       cerita: {default: "kacamata-ayah"}
       part: {default: "1"}
       daftar: {default: "[\"teras;1,6\"]"}
+      cepat: {default: "0", description: "1 = EEVEE, 0 = Cycles"}
       ukuran: {default: "432 768 24"}
 jobs:
   gambar:
@@ -21,14 +22,14 @@ jobs:
         with: {path: fundamental/film/aset, key: "aset-${{ hashFiles('fundamental/film/ambil.py') }}"}
       - name: Pasang
         run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 > /dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 mesa-vulkan-drivers > /dev/null
           test -x ~/blender/blender || { curl -sfL https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz | tar xJ -C ~; mv ~/blender-* ~/blender; }
           test -d fundamental/film/aset/bahan || python3 fundamental/film/ambil.py
       - name: Render
-        env: {ID: "${{ matrix.id }}"}
+        env: {ID: "${{ matrix.id }}", CEPAT: "${{ inputs.cepat }}"}
         run: |
           cd "fundamental/${{ inputs.cerita }}"; set -o pipefail; echo "NAMA=$(echo "$ID" | tr ';,.:' '----' | cut -c1-60)" >> $GITHUB_ENV
-          ~/blender/blender -b --factory-startup --python-exit-code 1 -P part${{ inputs.part }}.py -- "${ID%%;*}" $PWD/uji ${{ inputs.ukuran }} "${ID##*;}" 2>&1 | grep -v "^Fra:\|^Saved\|^ Time\|Remaining\|^$"
+          ~/blender/blender -b --factory-startup --gpu-backend vulkan --python-exit-code 1 -P part${{ inputs.part }}.py -- "${ID%%;*}" $PWD/uji ${{ inputs.ukuran }} "${ID##*;}" 2>&1 | grep -v "^Fra:\|^Saved\|^ Time\|Remaining\|^$"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "g-${{ env.NAMA }}", path: "fundamental/${{ inputs.cerita }}/uji", retention-days: 3}

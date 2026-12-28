@@ -151,3 +151,5 @@ class Adegan:
 def mesin(sampel, l, t):
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; y = sc.cycles; y.device = 'CPU'; y.samples = sampel; y.use_adaptive_sampling = True; y.adaptive_threshold = .02; y.use_denoising = True; y.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; y.max_bounces = 6; y.diffuse_bounces = 3; y.glossy_bounces = 3; y.transmission_bounces = 4; y.sample_clamp_indirect = 4; y.caustics_reflective = y.caustics_refractive = False
     r = sc.render; r.use_persistent_data = True; r.resolution_x, r.resolution_y = l, t; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+    if os.environ.get('CEPAT') == '1':     # EEVEE: lebih cepat, cahaya pantul lebih sederhana
+        sc.render.engine = 'BLENDER_EEVEE'; e = sc.eevee; e.taa_render_samples = sampel; e.use_raytracing = True; e.ray_tracing_method = 'SCREEN'
