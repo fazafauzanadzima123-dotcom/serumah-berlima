@@ -1,0 +1,302 @@
+{
+ "40-darto": {
+  "panjang": 3.84,
+  "dengar": "Untuk Ayah.",
+  "kata": [
+   [
+    "Un...",
+    0.0,
+    0.932
+   ],
+   [
+    "tuk...",
+    0.932,
+    2.049
+   ],
+   [
+    "A...",
+    2.049,
+    2.795
+   ],
+   [
+    "yah.",
+    2.795,
+    3.54
+   ]
+  ]
+ },
+ "41-darto": {
+  "panjang": 5.52,
+  "dengar": "Aku tahu, Ayah gak bisa baca.",
+  "kata": [
+   [
+    "A...",
+    0.0,
+    0.853
+   ],
+   [
+    "ku",
+    0.853,
+    1.28
+   ],
+   [
+    "tahu...",
+    1.28,
+    2.42
+   ],
+   [
+    "Ayah...",
+    3.02,
+    3.54
+   ],
+   [
+    "nggak",
+    3.54,
+    3.9
+   ],
+   [
+    "bisa...",
+    3.9,
+    4.66
+   ],
+   [
+    "baca.",
+    4.66,
+    5.32
+   ]
+  ]
+ },
+ "42-darto": {
+  "panjang": 4.72,
+  "dengar": "Nggak, apa -apa. Nanti aku yang bacain.",
+  "kata": [
+   [
+    "Nggak...",
+    0.0,
+    0.54
+   ],
+   [
+    "apa-apa.",
+    0.54,
+    2.3
+   ],
+   [
+    "Nanti...",
+    2.3,
+    2.78
+   ],
+   [
+    "aku...",
+    2.78,
+    3.58
+   ],
+   [
+    "yang",
+    3.58,
+    4.06
+   ],
+   [
+    "bacain.",
+    4.06,
+    4.48
+   ]
+  ]
+ },
+ "43-darto": {
+  "panjang": 1.12,
+  "dengar": "Kamu tahu?",
+  "kata": [
+   [
+    "Kamu",
+    0.0,
+    0.6
+   ],
+   [
+    "tahu?",
+    0.6,
+    0.72
+   ]
+  ]
+ },
+ "44-rini": {
+  "panjang": 1.52,
+  "dengar": "Dari kelas 2",
+  "kata": [
+   [
+    "Dari",
+    0.0,
+    0.46
+   ],
+   [
+    "kelas",
+    0.46,
+    0.72
+   ],
+   [
+    "dua.",
+    0.72,
+    1.12
+   ]
+  ]
+ },
+ "45-darto": {
+  "panjang": 0.96,
+  "dengar": "Dari mana?",
+  "kata": [
+   [
+    "Dari",
+    0.0,
+    0.36
+   ],
+   [
+    "mana?",
+    0.36,
+    0.64
+   ]
+  ]
+ },
+ "46-rini": {
+  "panjang": 6.0,
+  "dengar": "Ayah, bacain aku dongeng tiap malam, bukunya satu, ceritanya beda terus.",
+  "kata": [
+   [
+    "Ayah",
+    0.0,
+    0.7
+   ],
+   [
+    "bacain",
+    0.86,
+    1.12
+   ],
+   [
+    "aku",
+    1.12,
+    1.42
+   ],
+   [
+    "dongeng",
+    1.42,
+    1.8
+   ],
+   [
+    "tiap",
+    1.8,
+    2.14
+   ],
+   [
+    "malam.",
+    2.14,
+    2.88
+   ],
+   [
+    "Bukunya",
+    3.08,
+    3.38
+   ],
+   [
+    "satu,",
+    3.38,
+    3.96
+   ],
+   [
+    "ceritanya",
+    4.2,
+    4.76
+   ],
+   [
+    "beda",
+    4.76,
+    5.46
+   ],
+   [
+    "terus.",
+    5.46,
+    5.76
+   ]
+  ]
+ },
+ "47-darto": {
+  "panjang": 2.8,
+  "dengar": "Kenapa gak bilang?",
+  "kata": [
+   [
+    "Kenapa",
+    0.0,
+    1.36
+   ],
+   [
+    "nggak",
+    1.36,
+    1.66
+   ],
+   [
+    "bilang?",
+    1.66,
+    2.28
+   ]
+  ]
+ },
+ "48-rini": {
+  "panjang": 3.12,
+  "dengar": "Soalnya cerita ayah lebih bagus.",
+  "kata": [
+   [
+    "Soalnya",
+    0.0,
+    1.04
+   ],
+   [
+    "cerita",
+    1.04,
+    1.54
+   ],
+   [
+    "Ayah",
+    1.54,
+    1.86
+   ],
+   [
+    "lebih",
+    1.86,
+    2.14
+   ],
+   [
+    "bagus.",
+    2.14,
+    2.82
+   ]
+  ]
+ },
+ "49-darto": {
+  "panjang": 5.84,
+  "dengar": "Kan jil mencuri timun. Selesai.",
+  "kata": [
+   [
+    "Kan...",
+    0.0,
+    0.86
+   ],
+   [
+    "cil...",
+    0.86,
+    2.42
+   ],
+   [
+    "mencuri...",
+    2.42,
+    3.8
+   ],
+   [
+    "timun.",
+    3.8,
+    4.78
+   ],
+   [
+    "Selesai.",
+    5.16,
+    5.64
+   ]
+  ]
+ }
+}
