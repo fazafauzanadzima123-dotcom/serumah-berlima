@@ -27,7 +27,7 @@ jobs:
       - name: Render
         env: {ID: "${{ matrix.id }}"}
         run: |
-          cd "fundamental/${{ inputs.cerita }}"; set -o pipefail; echo "NAMA=$(echo "$ID" | tr ';,.' '---' | cut -c1-60)" >> $GITHUB_ENV
+          cd "fundamental/${{ inputs.cerita }}"; set -o pipefail; echo "NAMA=$(echo "$ID" | tr ';,.:' '----' | cut -c1-60)" >> $GITHUB_ENV
           ~/blender/blender -b --factory-startup --python-exit-code 1 -P part${{ inputs.part }}.py -- "${ID%%;*}" $PWD/uji ${{ inputs.ukuran }} "${ID##*;}" 2>&1 | grep -v "^Fra:\|^Saved\|^ Time\|Remaining\|^$"
       - uses: actions/upload-artifact@v4
         if: always()
