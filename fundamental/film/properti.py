@@ -6,7 +6,7 @@ from balok import kotak as K3, kotak2, elips
 from tokoh import isi, ke_bl, jaring as jar, smin, smax, ss, kap
 HURUF = os.path.join(SINI, '..', 'sumber-3d', 'b8.ttf')
 def teks(isi, besar, b, p=(0, 0, 0), putar=(0, 0, 0), induk=None, huruf=None, rata='CENTER'):
-    o = tulisan(isi, besar, b); o.data.align_x = rata
+    o = tulisan(isi, besar, b, .00005 if besar < .07 else .0004); o.data.align_x = rata
     if huruf and os.path.exists(huruf): o.data.font = bpy.data.fonts.load(huruf, check_existing=True)
     return baru(o, p, putar, induk)
 def tinta(w='#22201f'): return bahan('tinta ' + w, w, .7)
@@ -14,15 +14,15 @@ def kertas(w='#f3efe4'): return bahan('kertas ' + w, w, .85)
 
 def surat():
     r = kosong('surat'); baru(kotak((0, 0, 0), (.082, .0006, .112), kertas(), .0003, 1), induk=r); h = tinta(); m = tinta('#b3201c'); b = tinta('#24407c')
-    teks('SEKOLAH DASAR HARAPAN', .0112, b, (0, -.001, .092), induk=r); teks('Surat untuk Orang Tua', .0085, h, (0, -.001, .078), induk=r); baru(kotak((0, -.0008, .070), (.070, .0002, .0006), h, 0), induk=r)
-    teks('Nilai Matematika', .0150, h, (0, -.001, .050), induk=r); teks('4', .062, m, (0, -.001, .010), induk=r); baru(kawat([[(.036 * math.cos(a) + .001, -.0012, .010 + .031 * math.sin(a) + .002 * math.sin(3 * a)) for a in np.linspace(.4, 6.9, 60)]], .0009, m), induk=r)
-    teks('Orang tua diharap datang\nke sekolah.', .0118, h, (0, -.001, -.044), induk=r); teks('Tanda tangan orang tua:', .0078, h, (-.068, -.001, -.076), induk=r, rata='LEFT'); baru(kotak((.030, -.0008, -.098), (.040, .0002, .0004), h, 0), induk=r); return r
+    teks('SEKOLAH DASAR HARAPAN', .0112, b, (0, -.0007, .092), induk=r); teks('Surat untuk Orang Tua', .0085, h, (0, -.0007, .078), induk=r); baru(kotak((0, -.0008, .070), (.070, .0002, .0006), h, 0), induk=r)
+    teks('Nilai Matematika', .0150, h, (0, -.0007, .050), induk=r); teks('4', .062, m, (0, -.0007, .010), induk=r); baru(kawat([[(.036 * math.cos(a) + .001, -.0008, .010 + .031 * math.sin(a) + .002 * math.sin(3 * a)) for a in np.linspace(.4, 6.9, 60)]], .0009, m), induk=r)
+    teks('Orang tua diharap datang\nke sekolah.', .0118, h, (0, -.0007, -.044), induk=r); teks('Tanda tangan orang tua:', .0078, h, (-.068, -.0007, -.076), induk=r, rata='LEFT'); baru(kotak((.030, -.0008, -.098), (.040, .0002, .0004), h, 0), induk=r); return r
 def coretan():
     """Tanda tangan Ayah: coretan melingkar."""
-    x = np.linspace(0, 1, 90); return baru(kawat([lengkung([(.000 + .058 * i, -.0013, -.094 + .009 * math.sin(i * 21) * (1 - i * .6)) for i in np.linspace(0, 1, 26)], 4)], .0007, tinta('#1d2f7a')))
+    x = np.linspace(0, 1, 90); return baru(kawat([lengkung([(.000 + .058 * i, -.0009, -.094 + .009 * math.sin(i * 21) * (1 - i * .6)) for i in np.linspace(0, 1, 26)], 4)], .0007, tinta('#1d2f7a')))
 def undangan():
     r = kosong('undangan'); em = bahan('emas undangan', '#c99a35', .28, .85, bintik=.1); baru(kotak((0, 0, 0), (.066, .0012, .092), em, .0008, 2), induk=r); baru(kotak((0, -.0014, 0), (.057, .0003, .083), kertas('#fbf3df'), 0), induk=r); h = tinta('#7a4a12')
-    teks('Undangan Pernikahan', .0100, h, (0, -.002, .060), induk=r); teks('SARI', .024, h, (0, -.002, .030), induk=r, huruf=HURUF); teks('&', .014, h, (0, -.002, .010), induk=r); teks('JOKO', .024, h, (0, -.002, -.010), induk=r, huruf=HURUF); teks('Gang Melati No. 7', .0100, h, (0, -.002, -.044), induk=r); teks('Minggu, pukul 11.00', .0082, h, (0, -.002, -.060), induk=r); return r
+    teks('Undangan Pernikahan', .0100, h, (0, -.00178, .060), induk=r); teks('SARI', .024, h, (0, -.00178, .030), induk=r, huruf=HURUF); teks('&', .014, h, (0, -.00178, .010), induk=r); teks('JOKO', .024, h, (0, -.00178, -.010), induk=r, huruf=HURUF); teks('Gang Melati No. 7', .0100, h, (0, -.00178, -.044), induk=r); teks('Minggu, pukul 11.00', .0082, h, (0, -.00178, -.060), induk=r); return r
 def pulpen():
     r = kosong('pulpen'); baru(kawat([[(0, 0, .012), (0, 0, .125)]], .0040, bahan('pulpen', '#1c3f95', .25)), induk=r); baru(bubut([(0, 0), (.0035, .013)], bahan('ujung pulpen', '#c9ccd0', .2, 1.), 16), induk=r); return r
 def kacamata_ayah(s=1.):
