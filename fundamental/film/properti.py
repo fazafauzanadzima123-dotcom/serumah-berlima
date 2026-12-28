@@ -1,6 +1,7 @@
 """Benda pegangan dan tempat untuk cerita "Kacamata Ayah Ketinggalan". Muka benda menghadap -Y, kecuali disebut lain."""
 import math, numpy as np, random, os
 from adegan import *
+import warga
 from balok import kotak as K3, kotak2, elips
 from tokoh import isi, ke_bl, jaring as jar, smin, smax, ss, kap
 HURUF = os.path.join(SINI, '..', 'sumber-3d', 'b8.ttf')
@@ -78,7 +79,7 @@ def buku():
     return r
 
 # ---------- baju batik Ayah dan peci ----------
-def batik(): return G.kain('kemeja batik', motif=G._batik, ukuran=.17, tekstur='rough_linen', skala=4, kuat=.3)
+def batik(): return G.kain('kemeja batik', motif=warga.m_batik('#4a2413', '#d8a75c'), ukuran=.095, tekstur='rough_linen', skala=4, kuat=.3)
 def berkemeja(p):
     """Kemeja batik lengan pendek dan peci di atas badan Pak Darto; kaus singlet dan handuk disembunyikan."""
     t = p.t; u = t.u; w, d, P, Bh, K = u['w'], u['d'], u['P'], u['B'], np.array(u['K']); b = batik(); c, h = (0, (P + Bh) / 2, 0), np.array((w, (Bh - P) / 2 + .012, d))

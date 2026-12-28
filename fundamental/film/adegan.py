@@ -94,7 +94,10 @@ class Pemain:
     def lengan(s, q, sasaran, putar):
         t = s.t; S = s.bahu[q] + t.p['badan'].location; M = t.p['badan'].rotation_euler.to_matrix(); d = M.inverted() @ (Vector(sasaran) - t.p['badan'].location) - s.bahu[q]; L = min(max(d.length, .05), (s.l1 + s.l2) * .999)
         e = math.pi - math.acos(max(-1, min(1, (s.l1 ** 2 + s.l2 ** 2 - L * L) / (2 * s.l1 * s.l2)))); v = Vector((0, 0, -s.l1)) + Matrix.Rotation(-e, 3, 'X') @ Vector((0, 0, -s.l2)); Q = v.rotation_difference(d) if d.length > 1e-5 else Quaternion()
-        Q = Quaternion(d.normalized(), R(putar)) @ Q; o = t.p['lengan.' + q]; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Q; t.p['siku.' + q].rotation_euler = (-e, 0, 0)
+        # siku mengarah ke bawah, sedikit ke belakang dan keluar
+        n = d.normalized(); h = Vector((.45 if q == 'L' else -.45, .55, -1)); a, b = Q @ Vector((0, 0, -s.l1)), h - n * h.dot(n); a -= n * a.dot(n)
+        if a.length > 1e-4 and b.length > 1e-4: Q = Quaternion(n, math.atan2(a.cross(b).dot(n), a.dot(b))) @ Q
+        Q = Quaternion(n, R(putar)) @ Q; o = t.p['lengan.' + q]; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Q; t.p['siku.' + q].rotation_euler = (-e, 0, 0)
     def atur(s, t):
         T = s.t; J = {k: j(t) for k, j in s.J.items()}; u = T.u; nap = math.sin(t * 1.55 + s.fasa) * J['napas']; f = None
         for a, d, n in s.langkah:
@@ -128,6 +131,13 @@ class Tampak:
         a = any(x <= t < y for x, y in s.w)
         for i, h in zip(s.o, s.asal): i.hide_render = h or not a
 
+def tanpa_kepala(p, w):
+    """Sudut pandang tokoh: kepala dan badannya tidak digambar pada waktu w, lengannya tetap."""
+    k = p.t.p['kepala']; o = [k, *k.children_recursive, *[i for i in p.t.p['badan'].children if i.type == 'MESH']]; asal = [i.hide_render for i in o]
+    def f(t):
+        a = any(x <= t < y for x, y in w)
+        for i, h in zip(o, asal): i.hide_render = h or a
+    return f
 class Adegan:
     """Satu tempat. bidik(t, p0, a0, p1, a1, lensa, fokus, bukaan): bidikan sejak t, bergerak pelan dari (p0, a0) ke (p1, a1)."""
     def __init__(s, mulai, selesai): s.mulai, s.selesai, s.B, s.isi, s.tambahan = mulai, selesai, [], [], []; c = bpy.data.cameras.new('k'); c.sensor_fit, c.sensor_height, c.clip_start = 'VERTICAL', 36, .02; c.dof.use_dof = True; s.c = c; s.K = baru(bpy.data.objects.new('k', c)); bpy.context.scene.camera = s.K
