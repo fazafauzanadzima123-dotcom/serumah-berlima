@@ -117,7 +117,7 @@ class Pemain:
         bpy.context.view_layer.update(); m = b.matrix_world.inverted() @ Vector(J['lihat']); m -= Vector((0, 0, T.Hc - u['P'])); yaw = math.degrees(math.atan2(m.x, -m.y)); pit = math.degrees(math.atan2(-m.z, math.hypot(m.x, m.y))); y1 = max(-62, min(62, yaw * .84)); p1 = max(-24, min(34, pit * .8)); a, c, d = J['kepala']
         bic = s.mulut(t); ang = 1.6 * math.sin(t * 6.1 + s.fasa) if bic else 0
         T.p['kepala'].rotation_euler = (R(p1 + a + ang + .4 * nap), R(c + .8 * math.sin(t * .5 + s.fasa)), R(y1 + d + .8 * math.sin(t * .37 + s.fasa))); T.tatap(max(-1, min(1, (yaw - y1) / 14)), max(-1, min(1, -(pit - p1) / 14)))
-        k = max([J['pejam']] + [1 - abs(t - z - .07) / .07 for z in s.kedip if abs(t - z - .07) < .07]); T.kedip(min(1, k)); T.alis(J['alis'], J['kerut']); m = {n: J[n] for n in ('senyum', 'sedih', 'datar', 'O') if J[n] > .01}
+        k = max([J['pejam']] + [1 - abs(t - z - .07) / .07 for z in s.kedip if abs(t - z - .07) < .07]); T.kedip(min(1, k)); T.alis(J['alis'], -J['kerut']); m = {n: J[n] for n in ('senyum', 'sedih', 'datar', 'O') if J[n] > .01}
         if bic: m = {n: v * .35 for n, v in m.items()}; m[bic[0]] = max(m.get(bic[0], 0), bic[1])
         T.ekspresi(**m)
     def pasang(s, o, q, p=(0, 0, 0), putar=(0, 0, 0)):
