@@ -69,12 +69,12 @@ def air_mata(p, waktu_):
         a = next(((m, d, h) for m, d, h in waktu_ if m <= w < h), None)
         for o, q in zip(O, (1, -1)):
             o.hide_render = a is None
-            if a: u = halus((w - a[0] - (.35 if q < 0 else 0)) / a[1]); o.location = (q * (t.u['mata'] + .004) , -t.zm - .001 + .004 * u, t.Hc - t.u['B'] - .040 * s - .075 * s * u); o.scale = (min(1, .3 + 3 * u), .55 * min(1, .3 + 3 * u), min(1, .3 + 3 * u))
+            if a: u = halus((w - a[0] - (.35 if q < 0 else 0)) / a[1]); o.location = (q * (t.u['mata'] + .004) , -t.zm - .001 + .004 * u, t.Hc - t.u['B'] - .036 * s - .042 * s * u); o.scale = (min(1, .3 + 3 * u), .55 * min(1, .3 + 3 * u), min(1, .3 + 3 * u))
     return f
 
 def tetesan(x0, x1, y, z0, z1, n=9):
     """Air hujan sisa yang menetes dari tepi genting. Mengembalikan f(t)."""
     b = bahan('air hujan', '#dfeeff', .03, lapis=1., alfa=.6); g = random.Random(2); D = [(baru(bubut([(0, -.010), (.006, -.006), (.0065, 0), (.0025, .011), (0, .020)], b, 16)), x0 + (x1 - x0) * (i + g.uniform(.2, .8)) / n, g.uniform(1.5, 3.4), g.uniform(0, 3)) for i in range(n)]; T = math.sqrt((z0 - z1) / 4.9)
     def f(t):
-        for o, x, P, a in D: u = (t + a) % P; o.hide_render = u > T; o.location = (x, y, z0 - 4.9 * u * u)
+        for o, x, P, a in D: u = (t + a) % P; o.hide_render = u > T; o.location = (x, y, z0 - 4.9 * u * u); o.scale = (.6,) * 3
     return f
