@@ -11,6 +11,7 @@ on:
       langkah: {default: "1"}
       mesin: {default: "20"}
       dari: {default: "", description: "nomor run lama: pakai gambarnya, hanya gabung ulang"}
+      tambah: {default: "", description: "nomor run alur gambar: pelengkap gambar yang kurang"}
 jobs:
   bagi:
     if: inputs.dari == ''
@@ -53,6 +54,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {pattern: "f-*", path: jpg, merge-multiple: true, run-id: "${{ inputs.dari || github.run_id }}", github-token: "${{ github.token }}"}
+      - if: inputs.tambah != ''
+        uses: actions/download-artifact@v4
+        with: {name: gambar, path: jpg, run-id: "${{ inputs.tambah }}", github-token: "${{ github.token }}"}
       - name: Gabung
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy --break-system-packages
