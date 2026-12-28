@@ -1,0 +1,60 @@
+# Render satu part film: gambar dirender paralel, lalu digabung dengan suara dan teks. Hasil: artefak "video".
+# langkah 1 = 24 gambar per detik; 2 = pratinjau 12 gambar per detik.
+name: film
+run-name: Film ${{ inputs.cerita }} part ${{ inputs.part }} (${{ inputs.ukuran }}, langkah ${{ inputs.langkah }})
+on:
+  workflow_dispatch:
+    inputs:
+      cerita: {default: "kacamata-ayah"}
+      part: {default: "1"}
+      ukuran: {default: "720 1280 20"}
+      langkah: {default: "1"}
+      mesin: {default: "20"}
+jobs:
+  bagi:
+    runs-on: ubuntu-latest
+    outputs: {daftar: "${{ steps.b.outputs.daftar }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: b
+        run: cd fundamental && echo "daftar=$(python3 film/bagi.py ${{ inputs.cerita }} ${{ inputs.part }} ${{ inputs.mesin }} ${{ inputs.langkah }})" | tee -a $GITHUB_OUTPUT
+  render:
+    needs: bagi
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, matrix: {id: "${{ fromJSON(needs.bagi.outputs.daftar) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: "~/blender", key: blender-5.3.1}
+      - uses: actions/cache@v4
+        with: {path: fundamental/film/aset, key: "aset-${{ hashFiles('fundamental/film/ambil.py') }}"}
+      - name: Pasang
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 > /dev/null
+          test -x ~/blender/blender || { curl -sfL https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz | tar xJ -C ~; mv ~/blender-* ~/blender; }
+          test -d fundamental/film/aset/bahan || python3 fundamental/film/ambil.py
+      - name: Render
+        env: {ID: "${{ matrix.id }}"}
+        run: |
+          cd "fundamental/${{ inputs.cerita }}"; set -o pipefail; echo "NAMA=$(echo "$ID" | tr ';:' '--')" >> $GITHUB_ENV
+          for i in 1 2 3; do ~/blender/blender -b --factory-startup --python-exit-code 1 -P part${{ inputs.part }}.py -- "${ID%%;*}" $PWD/uji ${{ inputs.ukuran }} "${ID##*;}" 2>&1 | grep "GAMBAR\|SIAP\|rror\|line" && break; done
+      - uses: actions/upload-artifact@v4
+        with: {name: "f-${{ env.NAMA }}", path: "fundamental/${{ inputs.cerita }}/uji", retention-days: 7}
+  gabung:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "f-*", path: jpg, merge-multiple: true}
+      - name: Gabung
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy --break-system-packages
+          cd "fundamental/${{ inputs.cerita }}"; P=${{ inputs.part }}; S=${{ inputs.langkah }}; python3 suara$P.py; T=$(python3 -c "import waktu$P as W; print(W.SELESAI)"); N=$(python3 -c "print(len(range(0, round($T*24), $S)))")
+          mkdir urut; i=0; for f in $(ls ../../jpg/*.jpg | sort); do ln -s "$PWD/$f" urut/$(printf %05d $i).jpg; i=$((i+1)); done; echo "gambar $i dari $N"; test $i -eq $N
+          ffmpeg -y -v error -framerate 24/$S -i urut/%05d.jpg -i part$P.wav -vf "scale=1080:1920:flags=lanczos:in_range=pc:out_range=tv,ass=part$P.ass:fontsdir=../sumber-3d,fade=t=out:st=$(python3 -c "print($T-.7)"):d=.7,format=yuv420p" -r 24 -c:v libx264 -preset slow -crf 17 -color_range tv -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:a aac -b:a 192k -t $T -movflags +faststart video.mp4
+          mkdir hasil; mv video.mp4 "hasil/${{ inputs.cerita }}-part-$P.mp4"; ffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv hasil/*.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: "fundamental/${{ inputs.cerita }}/hasil", retention-days: 14}
