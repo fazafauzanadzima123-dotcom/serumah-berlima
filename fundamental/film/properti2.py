@@ -5,8 +5,8 @@ def uap(p, lebar=.34, tinggi=.62, kuat=.30, n=3):
     """Uap naik: beberapa lembar tembus pandang dengan kabut yang bergerak. Mengembalikan f(t)."""
     m = bpy.data.materials.new('uap'); m.use_nodes = True; N, l = m.node_tree.nodes, m.node_tree.links; N.clear(); T = lambda i: N.new('ShaderNode' + i)
     out, mx, tr, em, co, mp, nz, sp, rm = T('OutputMaterial'), T('MixShader'), T('BsdfTransparent'), T('BsdfDiffuse'), T('TexCoord'), T('Mapping'), T('TexNoise'), T('SeparateXYZ'), T('MapRange')
-    em.inputs[0].default_value = (1, 1, 1, 1); mp.inputs['Scale'].default_value = (7, 7, 3.6); nz.inputs['Detail'].default_value = 5; nz.inputs['Distortion'].default_value = 1.1; l.new(co.outputs['Object'], mp.inputs[0]); l.new(mp.outputs[0], nz.inputs['Vector']); l.new(co.outputs['UV'], sp.inputs[0])
-    rm.inputs['From Min'].default_value, rm.inputs['From Max'].default_value = .45, .72; l.new(nz.outputs['Fac'], rm.inputs['Value'])
+    em.inputs[0].default_value = (1, 1, 1, 1); mp.inputs['Scale'].default_value = (5, 5, 2.2); nz.inputs['Detail'].default_value = 2; nz.inputs['Distortion'].default_value = .5; l.new(co.outputs['Object'], mp.inputs[0]); l.new(mp.outputs[0], nz.inputs['Vector']); l.new(co.outputs['UV'], sp.inputs[0])
+    rm.inputs['From Min'].default_value, rm.inputs['From Max'].default_value = .38, .85; l.new(nz.outputs['Fac'], rm.inputs['Value'])
     def h(op, a, b):
         k = T('Math'); k.operation = op; k.use_clamp = True
         for i, v in enumerate((a, b)):
